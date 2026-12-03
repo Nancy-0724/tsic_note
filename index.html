@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>工作手記｜工作日誌與筆記本</title>
+<style>
+:root{--ink:#263d32;--green:#305640;--muted:#59695c;--sage:#e8eee2;--line:#d8ded1;--paper:#fffffa;--bg:#f5f5ee;--amber:#c19542;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","PingFang TC","Microsoft JhengHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}input,select,textarea{background:#fffefa;border:1px solid #bdc9bc;border-radius:7px;padding:10px 13px;width:100%}textarea{resize:vertical;display:block;line-height:1.7}input::placeholder,textarea::placeholder{color:#748175}button{border:0;background:none;border-radius:6px}button:focus-visible,summary:focus-visible{outline:3px solid #ad7e2e;outline-offset:3px}input:focus,textarea:focus,select:focus{outline:2px solid #77947b;outline-offset:1px}
+[hidden]{display:none!important}p,h1,h2,h3,h4{margin:0}h1,h2,h3,h4{line-height:1.4}.shell{width:min(1110px,calc(100% - 76px));margin:auto}.bar{background:#233f32;color:#f4f6e9}.bar-in{height:66px;display:flex;align-items:center;gap:46px}.brand{display:flex;align-items:center;gap:12px;font:700 1.33rem var(--serif);letter-spacing:.09em;white-space:nowrap}.mark{display:inline-block;background:#749071;width:27px;height:32px;border-left:4px solid #b2c4a0;border-radius:2px 5px 5px 2px;position:relative}.mark:after{content:"";position:absolute;top:10px;left:6px;width:11px;height:2px;background:#f5dda1;box-shadow:0 5px 0 #f5dda1}
+nav{display:flex;align-self:stretch;gap:3px}nav button{border-radius:0;color:#d9e5d7;position:relative;padding:0 17px;font-weight:600}nav button:hover,nav button[aria-current=page]{background:#355440;color:white}nav button[aria-current=page]:after{content:"";position:absolute;bottom:0;height:3px;left:15px;right:15px;background:#e6c475}.storage{margin-left:auto;color:#d5e2d1;font-size:.8rem}.icon{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}.icon+span,button .icon+span{margin-left:6px}
+main{padding-bottom:60px}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px 0 23px}.hero h1{font:700 clamp(2rem,4vw,3rem)/1.2 var(--serif);letter-spacing:.05em}.hero p{margin-top:6px;color:var(--muted);font-size:.95rem}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #2a482407}.side{padding:18px}.side h2{font-size:1.02rem}.side hr{border:0;border-top:1px solid var(--line);margin:17px 0}.side-heading,.row,.actions,.between,.date-bar{display:flex;align-items:center;gap:9px}.between,.side-heading,.date-bar{justify-content:space-between}.actions{flex-wrap:wrap;justify-content:flex-end;margin-top:16px}.primary,.outline,.ghost{font-size:.91rem;font-weight:650;padding:8px 14px}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#244532}.outline{border:1px solid #b3c4b4;background:#fffefa}.outline:hover,.ghost:hover,.icon-btn:hover{background:var(--sage)}.ghost{color:var(--green)}.icon-btn{width:32px;height:32px;padding:0;display:inline-grid;place-items:center}.small{font-size:.83rem;color:var(--muted)}.warn{background:#fff0c9;color:#70521d;padding:9px 20px;text-align:center}.section-top{margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-top h2{font:700 1.45rem var(--serif)}.count{font:500 .82rem/1.3 "Inter",sans-serif;color:var(--muted);margin-left:8px;white-space:nowrap}.date-bar{margin:10px 0 5px}.date-bar strong{font-size:.92rem}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;text-align:center}.weekday{font-size:.72rem;color:var(--muted);line-height:26px}.calday{height:32px;padding:0;position:relative;font-size:.83rem;font-variant-numeric:tabular-nums}.calday:hover,.history:hover{background:var(--sage)}.calday[aria-pressed=true],.category[aria-pressed=true]{background:var(--green);color:white}.calday.today{font-weight:800;text-decoration:underline;text-underline-offset:3px}.calday.has-entry:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--amber)}.recent{margin-top:7px}.history,.category{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:6px 9px;gap:7px}.history{font-size:.86rem}.history[aria-current=date]{background:var(--sage)}.history small,.category small{font-size:.74rem}.history small{color:var(--muted)}.side .small.empty{margin-top:7px}.mobile-day{display:none}
+.card{margin-bottom:15px;padding:21px 24px}.card h3,dialog h2{font-size:1.12rem}.composer .topline{margin-bottom:15px}.field{display:block;font-size:.92rem;font-weight:650;margin:12px 0}.field input,.field select,.field textarea{display:block;font-weight:400;margin-top:5px}.think{background:#edf2e6;border:1px solid #d9e3cf;border-left:4px solid #739169;border-radius:8px;padding:12px 16px}.think .field{margin:0}.prompts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.prompt{background:#fafcf6;border:1px solid #bfcdb7;border-radius:18px;padding:3px 10px;color:#496146;font-size:.8rem}.prompt[aria-pressed=true]{background:#446644;color:white;border-color:#446644}.prompt-q{font-size:.86rem;margin:4px 0 7px;color:#465e42}.extra{margin-top:12px}.extra>summary,.source>summary,.legacy>summary{font-size:.88rem;color:var(--muted);cursor:pointer}.entry .context{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}.context-fold{margin-bottom:12px}.context-fold .context{margin-bottom:4px}.context-fold .source{margin-top:0}.entry .context-label,.thought-label{font-size:.83rem;font-weight:650;color:#576a55}.entry .thought{white-space:pre-wrap;overflow-wrap:anywhere;font:600 1.15rem/1.7 var(--serif);margin-top:3px}.entry .think{margin-top:5px}.next{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.entry .footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}.entry-title{margin:0 0 8px;overflow-wrap:anywhere}.source{margin:9px 0}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.source p,.legacy p{margin-top:7px}.error{font-size:.9rem;color:#8e3826;margin-top:8px}
+.book-side .side-heading{margin-bottom:10px}.category{padding:8px 11px;margin:3px 0;font-weight:550}.category:hover{background:#e2eadd}.category[aria-pressed=true]:hover{background:var(--green)}.search{display:flex;align-items:center;gap:8px;border:1px solid #bac6b6;border-radius:7px;background:#fffefa;padding:0 10px}.search input{border:0;background:transparent;min-width:0;padding:8px 0;font-size:.9rem}.search:focus-within{outline:2px solid #77947b}.search input:focus{outline:none}.book-list{padding:18px 23px}.note-group+.note-group{margin-top:22px}.note-group h3{font-size:.83rem;letter-spacing:.06em;color:#576b52;margin-bottom:5px}.note{padding:10px 0;border-top:1px solid var(--line)}.note summary,.note-line{font-size:1rem;font-weight:650;overflow-wrap:anywhere}.note summary{cursor:pointer}.note summary:hover{color:#4f7255}.steps{padding-left:1.7rem;margin:7px 0}.steps li{padding:2px 0}.steps li::marker{color:#667c5c;font-weight:700}.note-body{margin-top:7px;padding-left:1.15rem}.note-tools{text-align:right}.note-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.note .edit{font-size:.79rem;color:var(--muted);font-weight:500;padding:4px 8px;flex:none}.note .edit:hover{background:var(--sage)}.empty{color:var(--muted);font-size:.9rem}.notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:#294a35;color:white;border-radius:8px;box-shadow:0 4px 16px #1d321b26;font-size:.9rem;z-index:5}.notice:not(:empty){padding:9px 18px}.notice:empty{display:none}
+dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:88vh;max-height:88dvh;border:1px solid #c3cdbd;border-radius:13px;background:var(--paper);box-shadow:0 18px 80px #12291b40}dialog::backdrop{background:#10251a66}.dialog-head{padding:15px 20px;border-bottom:1px solid var(--line)}.dialog-body{padding:6px 20px 20px}.dialog-body .actions{margin-top:18px}
+@media(max-width:800px){.shell{width:calc(100% - 38px)}.layout{grid-template-columns:208px minmax(0,1fr);gap:14px}.side{padding:13px}.card,.book-list{padding:17px}.bar-in{gap:20px}}
+@media(max-width:650px){.shell{width:calc(100% - 28px)}.bar-in{height:54px;gap:12px}.brand{font-size:1.11rem;gap:7px}.mark{width:22px;height:27px}.mark:after{left:3px}.storage{display:none}nav{margin-left:auto}nav button{padding:0 8px;font-size:.9rem}nav button:after{left:6px;right:6px}.hero{padding:22px 0 16px}.hero h1{font-size:2rem}.hero p{font-size:.86rem}.layout{display:flex;flex-direction:column;gap:12px}.layout>*{width:100%}.journal-side{display:none}.mobile-day{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.mobile-day input,.mobile-day select{font-size:.84rem;padding:6px 8px;width:auto;max-width:100%}.book-side .side-heading,.book-side hr{display:none}.categories{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.category{width:auto;padding:3px 8px;font-size:.8rem;gap:4px}.card,.book-list{padding:15px}.think{padding:10px}.section-top{margin-bottom:9px}.section-top h2{font-size:1.2rem}.book-side{padding:10px}.primary,.outline,.ghost{padding:7px 10px}.hero .primary{white-space:nowrap}.entry .thought{font-size:1.06rem}}
+.auto-check{margin:10px 0 15px;border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:#fafbf6}.auto-check h4{font-size:.87rem;color:var(--green)}.input-help{margin:-3px 0 12px}.input-help p{font-size:.87rem;color:var(--muted)}.check-block{border-top:1px solid var(--line);padding:9px 0}.auto-check .check-block:first-child{border:0}.entry .check-list{margin-top:12px}.check-heading,.check-counts,.review-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.check-heading strong{font-size:.94rem}.grade{font-size:.83rem;padding:2px 9px;border-radius:6px;white-space:nowrap;background:#e9ede7;color:#405241}.grade.miss{background:#f7e6d5;color:#70401f}.grade.met{background:#e2eddf;color:#35563b}.check-reason,.check-action{font-size:.91rem;margin:4px 0;overflow-wrap:anywhere}.check-action{color:var(--green)}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.review-grid .card{margin:0}.review-title{font-size:1.15rem;margin-bottom:4px}.check-counts{margin:12px 0}.review-row{border-top:1px solid var(--line);padding:5px 0;flex-wrap:nowrap}.review-row button{text-align:left;overflow-wrap:anywhere}.check-block .ghost{font-size:.85rem}.check-block .source{margin-bottom:1px}@media(max-width:650px){.review-grid{grid-template-columns:1fr}.bar-in{gap:5px}nav button{padding:0 6px}nav .icon{display:none}nav button .icon+span{margin:0}.brand{font-size:1.03rem}}
+.daily-notes{padding:17px 20px 10px}.daily-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:19px}.daily-grid h3{font-size:1rem}.daily-feedback{border-left:1px solid var(--line);padding-left:19px}.daily-feedback textarea{margin-top:10px}.daily-notes textarea{field-sizing:content;min-height:4.4em;max-height:19em;line-height:1.55}.daily-form-line,.daily-shortcuts{display:flex;align-items:center;gap:6px}.daily-shortcuts{flex-wrap:wrap}.daily-shortcuts button{font-size:.82rem;background:var(--sage);color:var(--green);padding:3px 9px}.daily-form-line{margin:9px 0 5px;font-weight:600}.daily-form-line input{width:min(12rem,65%);padding:4px 8px;font-weight:400;min-width:0}.daily-form-line .suffix{white-space:nowrap}.daily-notes .add-point{margin:4px 0;padding:4px 1px}.daily-state{display:block;border-top:1px solid var(--line);margin-top:9px;padding-top:6px;color:var(--muted);font-size:.79rem}.daily-highlight+.daily-highlight{border-top:1px dashed var(--line);margin-top:10px}.daily-notes .point-remove{margin-left:auto;padding:2px 6px;color:var(--muted);font-size:.8rem}.daily-notes .point-remove:hover{background:var(--sage)}@media(max-width:800px){.daily-grid{grid-template-columns:1fr;gap:12px}.daily-feedback{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+.journal-date{flex-wrap:wrap}.date-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.export-dialog{width:min(650px,calc(100% - 24px));max-height:90vh;max-height:90dvh}.export-dialog[open]{display:flex;flex-direction:column}.export-dialog .dialog-head{gap:12px;flex-shrink:0}.export-dialog .dialog-head h2{font-size:1.12rem}.export-dialog .download{display:inline-flex;align-items:center;text-decoration:none;border-radius:7px}.export-dialog .download:focus-visible{outline:3px solid #ad7e2e;outline-offset:2px}.export-body{min-height:0;overflow:auto;padding:12px;background:var(--sage)}.export-body img{display:block;width:100%;height:auto;box-shadow:0 2px 8px #2947301a}.export-draft{padding:5px 20px;font-size:.86rem;color:var(--muted)}@media(max-width:650px){.date-actions{gap:3px}.export-dialog .dialog-head{padding:12px}.export-body{padding:6px}}
+.cloud-link{background:transparent;color:inherit;border:1px solid #91a494;border-radius:7px;padding:7px 12px;cursor:pointer;margin-left:auto;font:inherit;font-size:.89rem;white-space:nowrap}.cloud-link:hover,.cloud-link:focus-visible{background:#ffffff16}.cloud-message{font-size:.92rem;line-height:1.6}.cloud-conflict{border-top:1px solid var(--line);padding:12px 0}.cloud-conflict pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:10em;overflow:auto}.cloud-conflict button{margin:0 6px 6px 0}#cloudDialog{max-height:88vh;overflow:auto}#cloudPairForm p{margin:4px 0 14px}#cloudDialog details{margin-top:18px}#cloudDialog details .field{margin-top:12px}#storage:empty{display:none}@media(max-width:650px){.bar-in{flex-wrap:wrap;height:auto;gap:5px 12px;padding-block:7px}.bar-in nav{order:3;flex-basis:100%;justify-content:space-between}.cloud-link{font-size:.85rem}}
+</style>
+</head><body>
+<header class="bar"><div class="shell bar-in"><span class="brand"><i class="mark" aria-hidden="true"></i>工作手記</span><nav aria-label="主要導覽"><button type="button" id="journalTab" aria-current="page"><i data-icon="journal"></i><span>工作日誌</span></button><button type="button" id="reviewTab">問題回顧</button><button type="button" id="bookTab"><i data-icon="bookmark"></i><span>筆記本</span></button></nav><span class="storage" id="storage"></span><button type="button" class="cloud-link" id="openCloud" aria-label="雲端同步"><span id="cloudStatus">雲端同步</span></button></div></header>
+<noscript><p class="warn">請下載 HTML，使用瀏覽器開啟，以使用記事與儲存功能。</p></noscript><div class="warn" id="warning" role="alert" hidden></div>
+<main class="shell">
+<section id="journal">
+<div class="hero"><div><h1>工作日誌</h1><p>記下工作裡的一件事，以及它讓你想到什麼。</p></div></div>
+<div class="layout">
+<aside class="panel side journal-side"><div class="side-heading"><h2>翻日誌</h2><button class="ghost" type="button" id="today">今天</button></div><div class="date-bar"><button class="icon-btn" type="button" id="prevMonth" aria-label="上個月"><i data-icon="left"></i></button><strong id="month"></strong><button class="icon-btn" type="button" id="nextMonth" aria-label="下個月"><i data-icon="right"></i></button></div><div id="calendar" class="calendar" aria-label="選擇日期"></div><hr><h2>最近寫過</h2><div class="recent" id="history"></div></aside>
+<div><div class="mobile-day"><input type="date" id="dayPicker" aria-label="日誌日期"><select id="pastDays" aria-label="最近寫過的日期"></select></div>
+<div class="section-top journal-date"><h2><span id="dayHeading"></span><span class="count" id="entryCount"></span></h2><div class="date-actions"><button type="button" class="outline" id="exportDay"><i data-icon="download"></i><span>匯出日誌圖片</span></button><button type="button" class="outline" id="addEntry"><i data-icon="plus"></i><span>寫一則日誌</span></button></div></div>
+<section class="panel card daily-notes" aria-label="每日重點與學長反饋">
+<div class="daily-grid"><div>
+<div class="between"><h3>本日重點</h3><div class="daily-shortcuts" aria-label="常用項目"><button id="regretPoint" type="button">最後悔</button><button id="bestPoint" type="button">最佳</button></div></div>
+<div id="highlights"></div><button id="addPoint" class="ghost add-point" type="button"><i data-icon="plus"></i><span>再記一項</span></button>
+</div><div class="daily-feedback"><h3><label for="leadFeedback">學長反饋</label></h3>
+<textarea id="leadFeedback" rows="3" placeholder="貼上學長的原話，或記下他今天給的回饋。"></textarea></div></div>
+<span id="dailyState" class="daily-state" role="status">按日期自動儲存</span>
+</section>
+<section class="panel card composer" id="composer" aria-labelledby="formHeading" hidden>
+<div class="between topline"><h3 id="formHeading">寫一則日誌</h3><button class="ghost" id="cancelEntry" type="button">收起</button></div>
+<label class="field" for="experience">發生了什麼？<textarea id="experience" rows="2" placeholder="寫一句經過，或直接貼上工作對話。"></textarea></label>
+<details class="source input-help"><summary>哪些內容可以自動核對？</summary><p>可直接貼經過。會議提醒比對開會與提醒時間，出貨比對出貨日與確認日。兩個時刻若只寫時間，會使用這則日誌的日期。</p><p>例如「15:00 開會，14:30 才發提醒」或「12/18 出貨，12/10 確認出貨進度」。群組同步與回報建議則比對經過中明寫的行為，例如「我忘了在群組同步」。</p></details>
+<div id="draftChecks" class="auto-check" hidden></div>
+<div class="think"><label class="field" for="thought">這件事讓我想到什麼？</label><div class="prompts" id="prompts" aria-label="選一個角度開始寫"></div><p class="prompt-q" id="promptQuestion" hidden></p><textarea id="thought" rows="3" placeholder="當時我以為……，後來我注意到……"></textarea></div>
+<details class="extra" id="optionalFields"><summary>補充下次想試的做法、相關筆記</summary><label class="field" for="nextStep">下次想試的做法<textarea id="nextStep" rows="2"></textarea></label><label class="field" for="relatedNote">相關筆記<select id="relatedNote"></select></label></details>
+<p class="error" id="journalError" role="alert" hidden></p><div class="actions"><button type="button" class="primary" id="saveEntry"><i data-icon="check"></i><span>儲存日誌</span></button></div></section>
+<div id="entries"></div><details id="legacy" class="panel card legacy" hidden><summary>當天另記的反思</summary><p id="legacyPrompt" class="small"></p><p id="legacyText" class="preserve"></p></details>
+</div></div></section>
+<section id="reviewPage" hidden><div class="hero"><div><h1>問題回顧</h1><p>同一項做法在幾則日誌有落差、幾則有做到？點開即可回看原文。</p></div><button id="addReviewRule" class="primary" type="button"><i data-icon="plus"></i><span>新增回顧項目</span></button></div><div class="review-grid" id="reviewList"></div></section>
+<section id="notebook" hidden><div class="hero"><div><h1>筆記本</h1><p>按分類翻找工作上記下的做法與提醒。</p></div><button class="primary" id="addNote" type="button"><i data-icon="plus"></i><span>新增筆記</span></button></div>
+<div class="layout"><aside class="panel side book-side"><div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜尋筆記" aria-label="搜尋筆記標題或內文"></div><hr><div class="side-heading"><h2>分類</h2></div><div id="categories" class="categories" aria-label="筆記分類"></div></aside><div><div class="section-top"><h2><span id="bookHeading"></span><span class="count" id="noteCount"></span></h2></div><div class="panel book-list" id="notes"></div></div></div></section>
+</main>
+<dialog id="cloudDialog" aria-labelledby="cloudTitle">
+<div class="dialog-head between"><h2 id="cloudTitle">雲端同步</h2><button class="icon-btn" id="closeCloud" type="button" aria-label="關閉雲端同步"><i data-icon="x"></i></button></div>
+<div class="dialog-body">
+<form id="cloudPairForm"><label class="field" for="cloudCode">試算表配對碼<input id="cloudCode" type="password" autocomplete="off" spellcheck="false" required></label><p class="small">到自己的試算表，點「工作手記 → 取得配對碼」。連線後，這台裝置已儲存的日誌與筆記會和試算表合併。</p><button id="cloudPair" class="primary" type="submit">配對並同步</button></form>
+<div id="cloudConnected" hidden><div class="row"><button id="syncNow" class="primary" type="button">立即同步</button><button id="disconnectCloud" type="button" class="outline">解除本機配對</button></div></div>
+<p id="cloudMessage" role="status" class="cloud-message"></p><div id="cloudConflicts"></div>
+<details class="extra"><summary>搬移舊裝置或本機 HTML 的紀錄</summary><p class="small">在原本的裝置與網址下載備份，再到新網站匯入。同一筆紀錄會保留網站現有的版本。</p><button type="button" class="outline" id="saveBackup">下載本機備份</button><label class="field" for="readBackup">匯入工作手記備份<input type="file" id="readBackup" accept=".json,application/json"></label><p id="backupMessage" role="status" class="small"></p></details></div></dialog>
+<dialog id="exportDialog" class="export-dialog" aria-labelledby="exportTitle">
+<div class="dialog-head between"><h2 id="exportTitle">本日總結預覽</h2><div class="row"><a id="downloadDay" class="primary download" download><i data-icon="download"></i><span>下載 PNG</span></a><button type="button" id="closeExport" class="icon-btn" aria-label="關閉預覽"><i data-icon="x"></i></button></div></div>
+<p id="exportDraftHint" class="export-draft" hidden>圖片包含目前正在編輯的日誌草稿。</p>
+<div class="export-body"><img id="summaryImage" alt="本日總結圖片預覽"></div></dialog>
+<dialog id="ruleDialog" aria-labelledby="ruleHeading">
+<div class="dialog-head between"><h2 id="ruleHeading">新增回顧項目</h2><button type="button" class="icon-btn" id="closeRule" aria-label="關閉"><i data-icon="x"></i></button></div>
+<div class="dialog-body"><label class="field" for="ruleName">想追蹤的動作<input id="ruleName" maxlength="60" placeholder="例如：追蹤進度"></label>
+<div class="prompts" id="ruleChoices" aria-label="常用動作"><button class="prompt" type="button">追蹤進度</button><button class="prompt" type="button">確認交付物</button><button class="prompt" type="button">當面檢查樣品</button></div>
+<p id="ruleExample" class="check-action"></p>
+<details class="extra" id="ruleOptions"><summary>加上其他說法或提醒（選填）</summary>
+<label class="field" for="ruleAliases">同一個動作，你還會怎麼寫？<input id="ruleAliases" maxlength="300" placeholder="例如：追進度、追問進度"></label>
+<label class="field" for="ruleStandard">下次要提醒自己什麼？<textarea id="ruleStandard" rows="2" placeholder="例如：交辦當下就約好下次確認進度的時間。"></textarea></label></details>
+<p class="error" id="ruleError" role="alert" hidden></p>
+<div class="actions"><button type="button" class="outline" id="cancelRule">取消</button><button type="button" class="primary" id="saveRule">儲存項目</button></div></div></dialog>
+<dialog id="noteDialog" aria-labelledby="noteHeading"><div class="dialog-head between"><h2 id="noteHeading">新增筆記</h2><button type="button" class="icon-btn" id="closeNote" aria-label="關閉"><i data-icon="x"></i></button></div><div class="dialog-body"><label class="field" for="noteTitle">標題（選填）<input id="noteTitle" placeholder="留白時會使用內容的第一行"></label><label class="field" for="noteContent">筆記內容<textarea id="noteContent" rows="5" placeholder="寫一句提醒，或貼上完整的 SOP。"></textarea></label><label class="field" for="noteKind">分類<select id="noteKind"></select></label><p class="error" id="noteError" role="alert" hidden></p><div class="actions"><button class="outline" id="cancelNote" type="button">取消</button><button class="primary" id="saveNote" type="button">儲存筆記</button></div></div></dialog>
+<div class="notice" role="status" id="notice"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const icons = {
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  journal:'<path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2Z"/><path d="M8 3v14m-4 1a2 2 0 0 1 2-2h13"/>',
+  bookmark:'<path d="M6 4h12v16l-6-4-6 4z"/>', device:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8m-4-3v3"/>',
+  left:'<path d="m14 5-7 7 7 7"/>',right:'<path d="m10 5 7 7-7 7"/>',
+  pen:'<path d="m5 14 10-10 4 4L9 18l-5 1zM13 6l4 4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11m-16-12h1m-1 6h1m-1 6h1"/>',
+  sample:'<path d="M8 5H5v15h12v-3m-8-14h9l2 2v11H9z"/><path d="M12 8h5m-5 3h4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M18 18l1.5 1.5M5 19l1.5-1.5M18 6l1.5-1.5"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  plus:'<path d="M12 4v16M4 12h16"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>'
+};
+for(const marker of document.querySelectorAll('[data-icon]')){
+  marker.outerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[marker.dataset.icon]+'</svg>';
+}
+const KEY='work-notes.personal.v1';
+const blank=()=>({events:[],sops:[],reflections:{}});
+let state=blank(), inMemory=false;
+function readState(){
+  const serialized=localStorage.getItem(KEY);
+  if(!serialized)return blank();
+  const data=JSON.parse(serialized);
+  if(!data || !Array.isArray(data.events)||!Array.isArray(data.sops)||!data.reflections||typeof data.reflections!=='object') throw Error('Unknown format');
+  return data;
+}
+function warn(msg){$('warning').hidden=false;$('warning').textContent=msg;$('storage').textContent='暫存模式';}
+try{state=readState();}catch(e){inMemory=true;warn('無法讀取本機紀錄。本次操作暫存在此頁，關閉後會消失。');}
+let onJournalChanged=()=>{};
+function change(update){
+  if(!inMemory){
+    try{state=readState();}catch(e){inMemory=true;warn('本機儲存無法使用。接下來的變更暫存在此頁。');}
+  }
+  update(state);
+  if(!inMemory){
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){inMemory=true;warn('本機儲存空間無法寫入。這次變更暫存在此頁，關閉後會消失。');}
+  }
+  onJournalChanged();
+}
+let noticeTimer;
+function notify(msg){$('notice').textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{$('notice').textContent='';},3200);}
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const dateAt=k=>new Date(k+'T12:00:00');
+const uid=()=>globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const element=(type,cls,txt)=>{const el=document.createElement(type);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+function action(label,handler,cls='outline small-link'){const b=element('button',cls,label);b.type='button';b.onclick=handler;return b;}
+const startingNotes=[
+  {
+    "kind": "sop",
+    "title": "接新案的SOP",
+    "steps": [
+      "確認預計時程/經費(IF計畫)",
+      "樣品？如何測試機台？可外借？",
+      "交付物(軟體？硬體？)"
+    ],
+    "source": "接新案的SOP：\n1.確認預計時程/經費(IF計畫)\n2.樣品？如何測試機台？可外借？\n3.交付物(軟體？硬體？)"
+  },
+  {
+    "kind": "note",
+    "title": "輕重緩急",
+    "steps": [],
+    "source": "輕重緩急"
+  },
+  {
+    "kind": "sop",
+    "title": "工程師與客戶問題發生SOP",
+    "steps": [
+      "工程師感受+行為(YES/NO)",
+      "主管想法/可否解決(是否是窗口)",
+      "客戶感受+行為(合不合理)",
+      "報價否？",
+      "植入自己觀點、解決問題/統整資訊"
+    ],
+    "source": "工程師與客戶問題發生SOP：\n   工程師感受+行為(YES/NO) \n  → 主管想法/可否解決(是否是窗口)\n  → 客戶感受+行為(合不合理) → 報價否？\n   植入自己觀點、解決問題/統整資訊"
+  },
+  {
+    "kind": "reminder",
+    "title": "週一二有要完成的任務 假日需確認進度",
+    "steps": [],
+    "source": "週一二有要完成的任務 假日需確認進度"
+  },
+  {
+    "kind": "reminder",
+    "title": "會議提醒至少兩小時前",
+    "steps": [],
+    "source": "會議提醒至少兩小時前"
+  },
+  {
+    "kind": "reminder",
+    "title": "會議前準備好須同步的資訊",
+    "steps": [],
+    "source": "會議前準備好須同步的資訊"
+  },
+  {
+    "kind": "reminder",
+    "title": "出貨期限一個禮拜前確認是否順利",
+    "steps": [],
+    "source": "出貨期限一個禮拜前確認是否順利"
+  },
+  {
+    "kind": "reminder",
+    "title": "每天晚上確認訊息有無待辦",
+    "steps": [],
+    "source": "每天晚上確認訊息有無待辦"
+  },
+  {
+    "kind": "principle",
+    "title": "私下解決了也要群組同步進度",
+    "steps": [],
+    "source": "私下解決了也要群組同步進度"
+  },
+  {
+    "kind": "principle",
+    "title": "有爭執要思考自己合理的地方",
+    "steps": [],
+    "source": "有爭執要思考自己合理的地方"
+  },
+  {
+    "kind": "avoid",
+    "title": "理所當然有人會解決問題",
+    "steps": [],
+    "source": "🚫理所當然有人會解決問題"
+  },
+  {
+    "kind": "avoid",
+    "title": "該提醒卻理所當然認為他記得",
+    "steps": [],
+    "source": "🚫該提醒卻理所當然認為他記得"
+  },
+  {
+    "kind": "avoid",
+    "title": "避戰",
+    "steps": [],
+    "source": "🚫避戰"
+  }
+];
+function suggestKind(text){
+  if(/(?:\bSOP\b|流程)/i.test(text.split('\n')[0]) || /(?:^|\n)\s*2[.)、]/.test(text))return 'sop';
+  if(/^(?:🚫|⛔|避免事項[：:]|不要|禁止|切勿)/u.test(text))return 'avoid';
+  if(/(?:每天|每日|每晚|每週|每月|假日|週末|星期[一二三四五六日天]|[週周][一二三四五六日天]|會議前|會前|開會前|出貨前|下班前|(?:分鐘|小時|個?禮拜|星期|[週周]|[天日])(?:之)?[前後]|\d{1,2}[:：]\d{2})/u.test(text))return 'reminder';
+  if(/(?:也要|需要|要思考|應該|應先|務必|記得|優先|原則|先確認)/u.test(text))return 'principle';
+  return 'note';
+}
+const kinds={sop:'SOP',reminder:'時間提醒',principle:'工作原則',avoid:'避免事項',note:'一般筆記'};
+const ownKind=item=>Object.hasOwn(kinds,item.kind)?item.kind:'sop';
+const comparable=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function initializeNotebook(data){
+  if(data.notebookInitialized)return;
+  for(const [index,initial] of startingNotes.entries()){
+    const found=data.sops.some(note=>
+      comparable(note.source)===comparable(initial.source) ||
+      (comparable(note.title)===comparable(initial.title) &&
+       comparable((note.steps||[]).join(' '))===comparable(initial.steps.join(' ')))
+    );
+    if(!found)data.sops.push({...initial,id:'starting-note-'+index});
+  }
+  data.notebookInitialized=true;
+}
+if(!state.notebookInitialized)change(initializeNotebook);
+function status(message){notify(inMemory?message+'（暫存在本頁）':message);}
+function selectTab(book){
+  $('reviewPage').hidden=true;$('reviewTab').removeAttribute('aria-current');
+  $('journal').hidden=book;$('notebook').hidden=!book;
+  $(book?'journalTab':'bookTab').removeAttribute('aria-current');
+  $(book?'bookTab':'journalTab').setAttribute('aria-current','page');
+  if(book)renderBook();
+  else if(editor)fillRelatedNotes($('relatedNote').value);
+}
+$('journalTab').onclick=()=>selectTab(false);
+$('bookTab').onclick=()=>selectTab(true);
+
+let category='all',noteEdit=null,noteAuto=true;
+const openNotes=new Set();
+const noteBody=note=>note.content??(note.steps?.length?note.steps.join('\n'):(note.source||note.title));
+function noteLines(note){
+  if(note.content===undefined && note.steps?.length)return [...note.steps];
+  const lines=String(noteBody(note)).split(/\r?\n/);
+  if(comparable(lines[0])===comparable(note.title))lines.shift();
+  return lines;
+}
+function renderBook(focusId){
+  const query=$('search').value.normalize('NFKC').trim().toLowerCase();
+  const matches=state.sops.filter(note=>[note.title,noteBody(note),note.source].join('\n').normalize('NFKC').toLowerCase().includes(query));
+  const filters=$('categories');filters.replaceChildren();
+  for(const [key,label] of Object.entries({all:'全部',...kinds})){
+    const btn=action(label,()=>{category=key;renderBook();$('categories').querySelector('[aria-pressed=true]').focus();},'category');
+    const count=key==='all'?matches.length:matches.filter(note=>ownKind(note)===key).length;
+    btn.setAttribute('aria-pressed',String(category===key));btn.append(element('small','',String(count)));filters.append(btn);
+  }
+  const selection=matches.filter(note=>category==='all'||ownKind(note)===category);
+  $('bookHeading').textContent=category==='all'?'全部筆記':kinds[category];$('noteCount').textContent=selection.length+' 則';
+  const list=$('notes');list.replaceChildren();
+  if(!selection.length)list.append(element('p','empty',query?'找不到符合的筆記。可以換個關鍵字。':'這個分類還沒有筆記。'));
+  for(const [key,label] of Object.entries(kinds)){
+    const notes=selection.filter(note=>ownKind(note)===key);
+    if(!notes.length)continue;
+    const section=element('section','note-group');if(category==='all')section.append(element('h3','',label));
+    for(const note of notes)section.append(noteRow(note));
+    list.append(section);
+  }
+  if(focusId){const row=document.getElementById('note-'+focusId);row?.scrollIntoView({block:'nearest'});row?.querySelector('summary,button')?.focus({preventScroll:true});}
+}
+function noteRow(note){
+  const wrap=element('div','note');wrap.id='note-'+note.id;
+  const lines=noteLines(note);
+  const edit=action('編輯',()=>openNote(note),'edit');
+  edit.setAttribute('aria-label','編輯筆記 '+note.title);
+  const hasOriginal=note.content===undefined && note.steps?.length && note.source && !note.source.includes(note.steps.join('\n'));
+  if(!lines.some(line=>line.trim())&&!hasOriginal){
+    const row=element('div','note-line');row.append(element('span','',note.title),edit);wrap.append(row);return wrap;
+  }
+  const panel=element('details'), summary=element('summary','',note.title);panel.open=openNotes.has(note.id);
+  panel.ontoggle=()=>{if(!panel.isConnected)return;if(panel.open)openNotes.add(note.id);else openNotes.delete(note.id);};
+  const body=element('div','note-body');
+  if(ownKind(note)==='sop'){
+    const ol=element('ol','steps');
+    for(const line of lines.filter(line=>line.trim()))ol.append(element('li','preserve',line.replace(/^\s*(?:[0-9０-９]+[.．、)）]\s*|[-•]\s+)/u,'')));
+    body.append(ol);
+  }else body.append(element('p','preserve',lines.join('\n')));
+  if(hasOriginal){const source=element('details','source');source.append(element('summary','','查看當時的原文'),element('p','preserve',note.source));body.append(source);}
+  const tools=element('div','note-tools');tools.append(edit);body.append(tools);panel.append(summary,body);wrap.append(panel);return wrap;
+}
+function openNote(note=null){
+  noteEdit=note?.id||null;noteAuto=!note && category==='all';
+  $('noteHeading').textContent=note?'編輯筆記':'新增筆記';
+  $('noteTitle').value=note?.title||'';$('noteContent').value=note?noteBody(note):'';
+  $('noteKind').value=note?ownKind(note):(category==='all'?'note':category);
+  $('noteError').hidden=true;$('noteContent').removeAttribute('aria-invalid');
+  $('noteDialog').showModal();$('noteContent').focus();
+}
+function updateSuggestedKind(){
+  $('noteError').hidden=true;$('noteContent').removeAttribute('aria-invalid');
+  if(noteAuto)$('noteKind').value=suggestKind([$('noteTitle').value.trim(),$('noteContent').value.trim()].filter(Boolean).join('\n'));
+}
+$('noteKind').replaceChildren(...Object.entries(kinds).map(([key,label])=>new Option(label,key)));
+$('noteKind').onchange=()=>{noteAuto=false;};
+$('noteTitle').oninput=updateSuggestedKind;$('noteContent').oninput=updateSuggestedKind;
+$('search').oninput=()=>renderBook();$('addNote').onclick=()=>openNote();
+$('closeNote').onclick=$('cancelNote').onclick=()=>$('noteDialog').close();
+$('saveNote').onclick=()=>{
+  const content=$('noteContent').value.trim();
+  if(!content){$('noteError').textContent='請先寫下筆記內容。';$('noteError').hidden=false;$('noteContent').setAttribute('aria-invalid','true');$('noteContent').focus();return;}
+  const title=$('noteTitle').value.trim()||Array.from(content.split(/\r?\n/)[0]).slice(0,55).join('');
+  const kind=$('noteKind').value,id=noteEdit||uid();
+  change(data=>{
+    const index=data.sops.findIndex(note=>note.id===id),old=data.sops[index]||{};
+    const note={...old,id,kind,title,content,source:content};
+    note.steps=kind==='sop'?noteLines(note).filter(line=>line.trim()):[];
+    if(index>=0)data.sops[index]=note;else data.sops.unshift(note);
+  });
+  if(category!=='all')category=kind;
+  $('search').value='';openNotes.add(id);$('noteDialog').close();renderBook(id);status('筆記已儲存');
+};
+function goToNote(id){
+  category='all';$('search').value='';openNotes.add(id);selectTab(true);renderBook(id);
+}
+
+// Reports are derived from the journal's event text. Reflections and intended future
+// actions stay separate from evidence of what actually happened.
+const reviewRules=[
+  {key:'meeting',name:'會議提醒',topic:/開會|會議/,action:/發(?:出|送)?(?:了)?(?:開會|會議)?提醒|(?:通知|提醒)(?:了)?(?:與會者|參加者|同事開會)|(?:開會|會議)提醒(?:時間)?|提醒(?:時間)?/,
+   target:/開會(?:時間)?|會議(?:開始|時間)?/,minutes:120,unit:'time',
+   note:/會議提醒|開會提醒/,standard:'至少在開會前 2 小時發出提醒。'},
+  {key:'shipping',name:'出貨前確認',topic:/出貨|交貨/,action:/確認(?:了)?(?:出貨進度|交貨進度|出貨狀況|交貨狀況|進度)|(?:出貨|交貨)進度確認/,
+   target:/(?:出貨|交貨)(?:期限|日期|日|時間)?/,minutes:7*1440,unit:'date',
+   note:/出貨期限|出貨前/,standard:'出貨日往前推 7 天，確認能否如期出貨。'},
+  {key:'group',name:'群組同步',topic:/群組|群裡|群內/,
+   missed:/^(?:我|自己)?(?:當時|後來|這次|又|也|卻|還|只|就|一直|結果|最後)*(?:忘了|忘記|忘掉|漏了|漏掉|沒(?:有)?|未)(?:回到|回|在|到|去|把(?:進度|結果))?(?:原?群組|群裡|群內)(?:裡|中|內)?(?:說|講|同步|回報|告知|通知|更新|留言|補充)|^(?:我)?(?:忘了|忘記|漏了|沒有|沒|未)(?:同步|更新|回報|通知)(?:到|在)?(?:原?群組|群裡|群內)/,
+   done:/^(?:我)?(?:這次|當天|已經|有|已|也|就|隨即|馬上|後來|立刻)*(?:回到|回|在|到)(?:原?群組|群裡|群內)(?:裡|中|內)?(?:說明了|同步了|同步(?:進度|結果)|回報了|回報(?:進度|結果)|更新了|更新(?:進度|結果)|補上了|貼上了)|^(?:我)?(?:已經|已)(?:同步|回報|更新)(?:到|至)原?群組/,
+   note:/群組同步|同步.{0,4}群組/,standard:'私下確認結果後，在原群組同步進度。'},
+  {key:'report',name:'回報時提出做法',topic:/回報|匯報|報告主管|解決方式/,
+   missed:/^(?:我|這次|當時|結果|後來)*(?:回報(?:時)?|跟主管回報(?:時)?)?(?:我)?(?:只(?:有)?(?:講|說|提|報告)(?:了)?(?:經過|狀況|現況|問題)|(?:忘了|漏了|沒(?:有)?)(?:附上|提出|提到|提|說明)(?:處理方式|解決方式|解法|建議|做法|方案|下一步))/,
+   done:/^(?:我)?(?:這次|當時|已經|已|有|也)*(?:在)?(?:回報時|匯報時|向主管回報時)?(?:我)?(?:已經|已)?(?:提出了|附上了|一併提出|一起提出|也提出了)(?:自己的|我的|一個|具體的)?(?:建議|做法|方案|處理方式|下一步)/,
+   note:/解決問題.{0,5}統整資訊|回報.{0,10}(?:做法|方案)/,standard:'向主管回報現況時，也說明建議怎麼處理。'}
+];
+function ruleNameKey(value){return value.normalize('NFKC').trim().toLowerCase();}
+function aliasList(value){
+  return [...new Set(value.split(/[、，,；;\n]/).map(term=>term.trim()).filter(Boolean))];
+}
+function allReviewRules(custom=[]){
+  return reviewRules.concat(custom.map(item=>{
+    const terms=[...new Set([item.name,...item.aliases].map(ruleNameKey))].filter(Boolean);
+    const escaped=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    const verb='(?:'+escaped.join('|')+')';
+    const start='^(?:(?:這次|今天|昨天|剛才|當時|後來|最後|交辦後|會後|我|自己|又|也)\\s*)*';
+    const target='(?:向|跟|和)(?:主管|工程師|客戶|同事)';
+    const act='\\s*(?:'+target+')?\\s*'+verb;
+    const topic=new RegExp(verb,'iu');
+    return {key:item.key,name:item.name,custom:true,topic,note:topic,
+      missed:new RegExp(start+'(?:還沒(?:有)?|沒(?:有)?|忘了|忘記(?:了)?|漏了|漏掉(?:了)?|尚未|未)'+act,'iu'),
+      done:new RegExp(start+'(?:已經|已|確實有|這次有|有|完成了)'+act,'iu'),
+      standard:item.standard||'確認這次是否有完成「'+item.name+'」。'};
+  }));
+}
+const resultLabels={miss:'有落差',met:'有做到',unknown:'資料不足'};
+const clockToken='(?:[01]?\\d|2[0-3]):[0-5]\\d';
+const dateToken='(?:(?:\\d{4}[-/.年])?\\d{1,2}[-/.月]\\d{1,2}日?|今天|今日|昨天|昨日|明天|明日|後天)';
+function wallDate(token,day){
+  const [year,month,date]=day.split('-').map(Number);
+  const base=Date.UTC(year,month-1,date);
+  const offsets={'':0,今天:0,今日:0,昨天:-1,昨日:-1,明天:1,明日:1,後天:2};
+  if(Object.hasOwn(offsets,token))return base+offsets[token]*86400000;
+  const match=token.match(/^(?:(\d{4})[-/.年])?(\d{1,2})[-/.月](\d{1,2})日?$/);
+  if(!match)return NaN;
+  const m=Number(match[2]),d=Number(match[3]);
+  let y=Number(match[1]||year);
+  if(!match[1] && month===12 && m===1)y++;
+  if(!match[1] && month===1 && m===12)y--;
+  const stamp=Date.UTC(y,m-1,d),check=new Date(stamp);
+  return check.getUTCFullYear()===y && check.getUTCMonth()===m-1 && check.getUTCDate()===d?stamp:NaN;
+}
+function readStamp(raw,day,unit){
+  const time=raw.match(new RegExp('('+clockToken+')$'));
+  const token=(time?raw.slice(0,time.index):raw).trim();
+  const stamp=wallDate(token,day);
+  if(!Number.isFinite(stamp)||(!time && unit==='time'))return null;
+  // Shipping uses calendar dates and has a seven-calendar-day threshold.
+  if(unit==='date')return token?stamp/60000:null;
+  const [h,m]=time[0].split(':').map(Number);return stamp/60000+h*60+m;
+}
+function stampsFor(part,label,day,unit){
+  const stamp=unit==='time'?'(?:'+dateToken+'\\s*)?'+clockToken:dateToken+'(?:\\s*'+clockToken+')?';
+  const verb='(?:原訂|預定|預計|安排|實際|已經|已|才|才有|才去|就|有|要|我|將於|於)?';
+  const name='(?:'+label.source+')';
+  const boundary='(?:^|(?:在|於)|[\\s,，。；;、：:])';
+  const timeFirst=new RegExp(boundary+'('+stamp+')\\s*'+verb+'\\s*'+name,'g');
+  const labelFirst=new RegExp(name+'(?:為|是|在|訂於|於)?\\s*[:：]?\\s*('+stamp+')(?![\\d/])','g');
+  const output=[];
+  for(const regex of [timeFirst,labelFirst]){
+    for(const hit of part.matchAll(regex)){const value=readStamp(hit[1],day,unit);if(value!==null)output.push(value);}
+  }
+  return output;
+}
+function timingClauses(text){
+  const clauses=[];
+  for(const line of text.split(/\n/)){
+    const chat=line.trim().match(/^(?:(\d{1,2}:\d{2})\s+)?(我|自己|主管|工程師|同事|客戶|對方|[^\s:]{1,12}(?=:\s*[^\d])):\s*(.+)$/);
+    const other=chat && !/^(?:我|自己)$/.test(chat[2]);
+    let content=chat?chat[3]:line;
+    // Treat a chat's send time as an action time only for explicit self-reports.
+    if(chat && !other && chat[1] && /^(?:已|剛剛|剛)?(?:發(?:出|送|了)?(?:開會|會議)?提醒|提醒(?:了)?同事開會)(?:了|$|[，,。])/.test(content))
+      content=chat[1]+' '+content.replace(/^(?:剛剛|剛)/,'');
+    for(const sentence of content.split(/[。；;\n]/)){
+      if(/[?？「『“」』”]/.test(sentence))continue;
+      let thirdPerson=Boolean(other);
+      for(const fragment of sentence.split(/[，,]/)){
+        const part=fragment.trim();if(!part)continue;
+        if(/^(?:主管|客戶|同事|工程師|對方|他|她)/.test(part))thirdPerson=true;
+        if(!other && /^我/.test(part))thirdPerson=false;
+        clauses.push({part,canReport:!thirdPerson});
+      }
+    }
+  }
+  return clauses;
+}
+function lookAtTiming(rule,parts,day){
+  const targets=new Set(),actions=new Set(),evidence=[];
+  for(const {part,canReport} of parts){
+    const actionWords=new RegExp(rule.action.source,'g');
+    const targetPart=part.replace(actionWords,'～');
+    const t=stampsFor(targetPart,rule.target,day,rule.unit);
+    const a=!canReport || /(?:忘了|忘記|漏掉|沒發|沒提醒|未提醒|未確認|未發|下次|如果|以後|假設|是否|可能|應於|最晚|截止|預計|預定|打算|應該|記得|要記得|準備|將會|還沒|尚未|沒有|要在|要發|要確認|需要|計畫)/.test(part)?[]:stampsFor(part,rule.action,day,rule.unit);
+    for(const value of t)targets.add(value);for(const value of a)actions.add(value);
+    if(t.length||a.length)evidence.push(part);
+  }
+  if(targets.size!==1)return {status:'unknown',why:targets.size?'有多個不同的基準日期或時間。':'還沒有可核對的'+(rule.unit==='time'?'開會時間。':'出貨日。')};
+  const target=[...targets][0],cutoff=new Date((target-rule.minutes)*60000).toISOString();
+  const due=rule.unit==='time'?cutoff.slice(0,16).replace('T',' '):cutoff.slice(0,10);
+  if(actions.size!==1)return {status:'unknown',why:'最晚應於 '+due+(rule.unit==='time'?' 提醒。':' 確認。')+(actions.size?'紀錄中有多個執行時間。':'缺少實際執行時間。')};
+  const diff=target-[...actions][0],amount=rule.unit==='time'?Math.abs(diff)+' 分鐘':Math.abs(diff/1440)+' 天';
+  return {status:diff>=rule.minutes?'met':'miss',why:(diff>=0?'提前 ':'晚於'+(rule.unit==='time'?'開會時間 ':'出貨日 '))+amount+'。',evidence:evidence.join('；')};
+}
+function checkJournal(item,rules=reviewRules){
+  const text=(item.body||item.raw||'').normalize('NFKC');
+  const parts=timingClauses(text);
+  const personal=[];
+  // Exclude questions, proposals, other speakers and messages quoted inside the journal.
+  for(const line of text.split(/\n/)){
+    let own=line.trim().replace(/^\[?\d{1,2}:\d{2}\]?\s+(?=[^\s:]{1,12}:)/,'');
+    if(/^(?:我|自己)[:：]/.test(own))own=own.replace(/^(?:我|自己)[:：]\s*/,'');
+    if(/^(?:[^\s:]{1,12}:\s*[^\d]|\d{1,2}:\d{2}\s+[^\s]{1,12}\s)/.test(own))continue;
+    const sentences=own.split(/[。！!；;]/);
+    for(const sentence of sentences){
+      if(/[?？「『“」』”]|(?:下次|以後|如果|假如|記得要|避免|提醒自己|不要|原本以為|以為自己|不是我|並非|不確定|好像|可能)/.test(sentence))continue;
+      let other=false;
+      for(const clause of sentence.split(/[，,]/)){
+        const part=clause.trim();if(/^(?:主管|客戶|同事|工程師|對方|他|她)/.test(part))other=true;
+        if(/^我/.test(part))other=false;
+        if(!other && part)personal.push(part);
+      }
+    }
+  }
+  const results=[];
+  for(const rule of rules){
+    if(!rule.topic.test(text))continue;
+    if(rule.unit){results.push({rule,...lookAtTiming(rule,parts,item.day)});continue;}
+    const missed=personal.find(p=>rule.missed.test(p)),done=personal.find(p=>rule.done.test(p));
+    const status=missed&&done?'unknown':missed?'miss':done?'met':'unknown';
+    results.push({rule,status,why:missed&&done?'同一則同時記到漏做與補做。':status==='unknown'?'原文提到這項工作，實際做法尚不明確。':'依經過中寫下的行為核對。',evidence:missed&&done?missed+'；'+done:missed||done||''});
+  }
+  return results;
+}
+function buildReviewIndex(events,rules=reviewRules){
+  const byRule=new Map(rules.map(rule=>[rule.key,[]])),byId=new Map(),order=new Map();
+  // Stable sort preserves newest-first storage order when dates are equal.
+  for(const item of [...events].sort((a,b)=>b.day.localeCompare(a.day))){
+    order.set(item.id,order.size);
+    const hits=checkJournal(item,rules);byId.set(item.id,hits);
+    for(const hit of hits)byRule.get(hit.rule.key).push({item,hit});
+  }
+  return {byRule,byId,order,rules};
+}
+
+let reviewIndex=buildReviewIndex(state.events,allReviewRules(state.customReviewRules));
+function priorRecord(ruleKey,current){
+  const history=reviewIndex.byRule.get(ruleKey);
+  const position=reviewIndex.order.get(current.id);
+  const earlier=history.filter(({item})=>position===undefined?item.day<=current.day:reviewIndex.order.get(item.id)>position);
+  return {recent:earlier[0]?.item,action:earlier.find(({item})=>item.nextStep?.trim())?.item};
+}
+function openJournalAt(item){
+  $('reviewPage').hidden=true;selectTab(false);chooseDay(item.day);
+  const card=document.getElementById('entry-'+item.id);
+  if(card){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'center'});}
+}
+function reviewDetails(item,hits,live=false){
+  const list=element('div','check-list');
+  for(const hit of hits){
+    const {rule}=hit,box=element('div','check-block'),header=element('div','check-heading');
+    header.append(element('strong','',rule.name),element('span','grade '+hit.status,resultLabels[hit.status]));
+    box.append(header,element('p','check-reason',hit.why));
+    const prior=priorRecord(rule.key,item);
+    if(prior.action)box.append(element('p','check-action','上次寫的做法（'+prior.action.day+'）　'+prior.action.nextStep));
+    else box.append(element('p','check-action','核對標準　'+rule.standard));
+    const more=element('details','source');
+    more.append(element('summary','','查看依據與相關紀錄'));
+    if(hit.evidence)more.append(element('p','preserve','日誌原文　'+hit.evidence));
+    if(prior.action)more.append(element('p','',rule.standard));
+    if(prior.recent)more.append(action('上次同類日誌 · '+prior.recent.day,()=>openJournalAt(prior.recent),'ghost'));
+    const note=state.sops.find(n=>rule.note.test(n.title+' '+(n.steps||[]).join(' ')));
+    if(note)more.append(action('相關筆記 · '+note.title,()=>goToNote(note.id),'ghost'));
+    if(!hit.evidence&&!prior.recent&&!note&&!prior.action)more.hidden=true;
+    box.append(more);list.append(box);
+  }
+  if(!hits.length && live)list.append(element('p','small','這段經過目前沒有符合的核對項目，仍可儲存日誌。'));
+  return list;
+}
+function previewChecks(){
+  const body=$('experience').value.trim();$('draftChecks').hidden=!body;
+  $('draftChecks').replaceChildren();if(!body)return;
+  const item={id:editor,day,body};
+  $('draftChecks').append(element('h4','','自動核對'),reviewDetails(item,checkJournal(item,reviewIndex.rules),true));
+}
+function showReview(){
+  $('journal').hidden=true;$('notebook').hidden=true;$('reviewPage').hidden=false;
+  $('bookTab').removeAttribute('aria-current');$('journalTab').removeAttribute('aria-current');$('reviewTab').setAttribute('aria-current','page');
+  const list=$('reviewList');list.replaceChildren();
+  const ordered=[...reviewIndex.rules].sort((a,b)=>reviewIndex.byRule.get(b.key).filter(x=>x.hit.status==='miss').length-reviewIndex.byRule.get(a.key).filter(x=>x.hit.status==='miss').length);
+  for(const rule of ordered){
+    const records=reviewIndex.byRule.get(rule.key),card=element('article','panel card');
+    card.id='review-'+rule.key;card.tabIndex=-1;
+    const heading=element('div','between');
+    heading.append(element('h2','review-title',rule.name));
+    if(rule.custom)heading.append(action('編輯項目',()=>openRuleDialog(rule.key),'ghost'));
+    card.append(heading,element('p','small',rule.standard));
+    const counts=element('div','check-counts');
+    for(const [status,label] of Object.entries(resultLabels))counts.append(element('span','grade '+status,label+' '+records.filter(x=>x.hit.status===status).length+' 則'));
+    card.append(counts);
+    if(records.length){
+      const d=element('details','source');d.append(element('summary','','看這 '+records.length+' 則日誌'));
+      for(const {item,hit} of records){
+        const row=element('div','review-row');
+        row.append(element('span','grade '+hit.status,resultLabels[hit.status]),action(item.day+' · '+Array.from(item.body||item.raw||item.title).slice(0,42).join(''),()=>openJournalAt(item),'ghost'));d.append(row);
+      }
+      card.append(d);
+    }
+    list.append(card);
+  }
+}
+let editingRule=null;
+function updateRuleExample(){
+  const verb=$('ruleName').value.trim()||'追蹤進度';
+  $('ruleExample').textContent='日誌寫「我忘了'+verb+'」會列為有落差，寫「我已'+verb+'」會列為有做到。';
+  $('ruleError').hidden=true;$('ruleName').removeAttribute('aria-invalid');
+}
+function openRuleDialog(key=null){
+  const def=(state.customReviewRules||[]).find(item=>item.key===key);
+  editingRule=def?.key||null;$('ruleHeading').textContent=def?'編輯回顧項目':'新增回顧項目';
+  $('ruleName').value=def?.name||'';$('ruleAliases').value=def?.aliases.join('、')||'';
+  $('ruleStandard').value=def?.standard||'';$('ruleOptions').open=Boolean(def?.aliases.length||def?.standard);
+  $('ruleChoices').hidden=Boolean(def);updateRuleExample();$('ruleDialog').showModal();$('ruleName').focus();
+}
+function ruleError(message){
+  $('ruleError').textContent=message;$('ruleError').hidden=false;
+  $('ruleName').setAttribute('aria-invalid','true');$('ruleName').focus();
+}
+$('addReviewRule').onclick=()=>openRuleDialog();
+$('closeRule').onclick=$('cancelRule').onclick=()=>$('ruleDialog').close();
+$('ruleName').oninput=updateRuleExample;
+for(const choice of $('ruleChoices').querySelectorAll('button')){
+  choice.onclick=()=>{$('ruleName').value=choice.textContent;updateRuleExample();$('ruleName').focus();};
+}
+$('saveRule').onclick=()=>{
+  const name=$('ruleName').value.trim();
+  if(!name){ruleError('請輸入要追蹤的動作，或點一個常用動作。');return;}
+  const key=editingRule||'custom-'+uid();
+  const definition={key,name,aliases:aliasList($('ruleAliases').value),standard:$('ruleStandard').value.trim()};
+  let duplicate=false;
+  change(data=>{
+    const custom=data.customReviewRules||[];
+    duplicate=[...reviewRules,...custom].some(item=>item.key!==key && ruleNameKey(item.name)===ruleNameKey(name));
+    if(duplicate)return;
+    const i=custom.findIndex(item=>item.key===key);
+    if(i>=0)custom[i]=definition;else custom.push(definition);
+    data.customReviewRules=custom;
+  });
+  if(duplicate){ruleError('已經有同名項目，請換個名稱。');return;}
+  $('ruleDialog').close();showDay();showReview();
+  const card=document.getElementById('review-'+key);
+  card?.focus({preventScroll:true});card?.scrollIntoView({block:'nearest'});
+  status('已儲存「'+name+'」，並重新核對日誌');
+};
+$('reviewTab').onclick=showReview;
+
+const angleQuestions={
+  '當時的判斷':'當時我是根據什麼做這個判斷的？',
+  '事後的發現':'回頭看，哪個細節讓我有了不同的想法？',
+  '還在想的事':'這件事裡，有什麼是我到現在還想弄清楚的？'
+};
+let day=dateKey(new Date()),month=dateAt(day),editor=null,angle='';
+const entryDrafts=new Map(),dayEditors=new Map();
+function dailyLabel(record){
+  const points=Boolean(record?.highlights?.length),feedback=Boolean(record?.feedback?.trim());
+  if(points && feedback)return '重點與反饋';
+  return points?'本日重點':feedback?'學長反饋':'';
+}
+function updateDaily(key,update){
+  const before=dailyLabel(state.dailyNotes?.[key]);
+  change(data=>{
+    data.dailyNotes??={};
+    const record=data.dailyNotes[key]??{highlights:[],feedback:''};
+    update(record);
+    if(dailyLabel(record))data.dailyNotes[key]=record;
+    else delete data.dailyNotes[key];
+  });
+  if(before!==dailyLabel(state.dailyNotes[key]))renderCalendar();
+  $('dailyState').textContent=inMemory?'已暫存於本頁':'已自動儲存';
+}
+function pointSuffix(label){
+  return label.trim().replace(/^(?:(?:本日|每日|今日|今天)最|最)(?=.)/u,'');
+}
+function addHighlightRow(point={id:uid(),label:'',text:''}){
+  const key=day,row=element('div','daily-highlight'),line=element('div','daily-form-line');
+  const label=element('input'),body=element('textarea');
+  label.id='point-label-'+point.id;label.placeholder='後悔、想記住…';label.value=point.label;
+  const prefix=element('label','suffix','本日最');prefix.htmlFor=label.id;
+  label.setAttribute('aria-label','本日最的自訂名稱');body.setAttribute('aria-label','本日重點內容');
+  body.rows=2;body.placeholder='寫下這件事…';body.value=point.text;
+  function write(field,value){
+    updateDaily(key,record=>{
+      let saved=record.highlights.find(item=>item.id===point.id);
+      if(!saved){
+        if(!value.trim())return;
+        saved={id:point.id,label:'',text:''};record.highlights.push(saved);
+      }
+      saved[field]=value;
+      if(!saved.label.trim()&&!saved.text.trim())record.highlights=record.highlights.filter(item=>item.id!==point.id);
+    });
+  }
+  label.oninput=()=>write('label',pointSuffix(label.value));
+  label.onblur=()=>{label.value=pointSuffix(label.value);};
+  body.oninput=()=>write('text',body.value);
+  const remove=action('移除',()=>{
+    updateDaily(key,record=>{record.highlights=record.highlights.filter(item=>item.id!==point.id);});
+    row.remove();
+    const next=$('highlights').querySelector('input')||addHighlightRow().label;next.focus();
+  },'point-remove');
+  remove.setAttribute('aria-label','移除這一項本日重點');
+  line.append(prefix,label,element('span','','：'),remove);row.append(line,body);$('highlights').append(row);
+  return {label,body};
+}
+function choosePoint(suffix){
+  const fields=[...$('highlights').querySelectorAll('.daily-highlight')].map(row=>({label:row.querySelector('input'),body:row.querySelector('textarea')}));
+  let field=suffix?fields.find(f=>pointSuffix(f.label.value)===suffix):null;
+  if(!field)field=fields.find(f=>!f.label.value.trim()&&!f.body.value.trim())||addHighlightRow();
+  if(suffix){
+    if(field.label.value!==suffix){field.label.value=suffix;field.label.oninput();}
+    field.body.focus();
+  }else field.label.focus();
+}
+$('regretPoint').onclick=()=>choosePoint('後悔');
+$('bestPoint').onclick=()=>choosePoint('佳');
+$('addPoint').onclick=()=>choosePoint('');
+$('leadFeedback').oninput=()=>updateDaily(day,record=>{record.feedback=$('leadFeedback').value;});
+function renderDaily(){
+  const record=state.dailyNotes?.[day];
+  $('highlights').replaceChildren();
+  if(record?.highlights?.length)record.highlights.forEach(point=>addHighlightRow(point));
+  else addHighlightRow();
+  $('leadFeedback').value=record?.feedback||'';
+  $('dailyState').textContent=inMemory?'暫存於本頁':dailyLabel(record)?'已自動儲存':'按日期自動儲存';
+}
+function journalDays(){
+  const dailyDays=Object.entries(state.dailyNotes||{}).filter(([,record])=>dailyLabel(record)).map(([key])=>key);
+  return [...new Set([...state.events.map(item=>item.day),...Object.keys(state.reflections).filter(key=>state.reflections[key]?.text),...dailyDays])].filter(key=>/^\d{4}-\d{2}-\d{2}$/.test(key)).sort().reverse();
+}
+function prettyDay(key,options){return dateAt(key).toLocaleDateString('zh-TW',options);}
+function renderCalendar(){
+  $('month').textContent=month.toLocaleDateString('zh-TW',{year:'numeric',month:'long'});
+  const c=$('calendar');c.replaceChildren();
+  for(const w of '日一二三四五六')c.append(element('span','weekday',w));
+  const year=month.getFullYear(),mo=month.getMonth();
+  const first=new Date(year,mo,1,12),last=new Date(year,mo+1,0,12).getDate();
+  for(let i=0;i<first.getDay();i++)c.append(element('span'));
+  const dates=journalDays(),todayKey=dateKey(new Date());
+  for(let i=1;i<=last;i++){
+    const key=dateKey(new Date(year,mo,i,12)),hasEntry=dates.includes(key);
+    const btn=action(String(i),()=>chooseDay(key),'calday');
+    btn.classList.toggle('has-entry',hasEntry);btn.classList.toggle('today',key===todayKey);
+    btn.setAttribute('aria-label',key+(hasEntry?'，有日誌':''));btn.setAttribute('aria-pressed',String(key===day));c.append(btn);
+  }
+  const history=$('history');history.replaceChildren();
+  if(!dates.length)history.append(element('p','small empty','寫過的日期會列在這裡。'));
+  for(const key of dates.slice(0,7)){
+    const n=state.events.filter(e=>e.day===key).length;
+    const btn=action(prettyDay(key,{month:'numeric',day:'numeric',weekday:'short'}),()=>chooseDay(key),'history');
+    btn.append(element('small','',n?n+' 則':dailyLabel(state.dailyNotes?.[key])||'反思'));if(key===day)btn.setAttribute('aria-current','date');history.append(btn);
+  }
+  $('dayPicker').value=day;
+  $('pastDays').replaceChildren(new Option('最近寫過',''),...dates.map(key=>new Option(key,key)));$('pastDays').disabled=!dates.length;
+}
+function shiftMonth(delta){month=new Date(month.getFullYear(),month.getMonth()+delta,1,12);renderCalendar();}
+$('prevMonth').onclick=()=>shiftMonth(-1);$('nextMonth').onclick=()=>shiftMonth(1);
+$('today').onclick=()=>chooseDay(dateKey(new Date()));$('dayPicker').onchange=e=>{if(e.target.value)chooseDay(e.target.value);};
+$('pastDays').onchange=e=>{if(e.target.value)chooseDay(e.target.value);};
+function editorKey(id){return id==='new'?'new:'+day:'edit:'+id;}
+function rememberEditor(){
+  if(!editor)return;
+  entryDrafts.set(editorKey(editor),{body:$('experience').value,thought:$('thought').value,nextStep:$('nextStep').value,sopId:$('relatedNote').value,angle,extra:$('optionalFields').open});
+}
+function chooseDay(key){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||Number.isNaN(dateAt(key).getTime()))return;
+  rememberEditor();dayEditors.set(day,editor);day=key;month=dateAt(day);editor=null;
+  showDay();
+}
+function renderAngles(){
+  const list=$('prompts');list.replaceChildren();
+  for(const label of Object.keys(angleQuestions)){
+    const btn=action(label,()=>{angle=angle===label?'':label;renderAngles();$('thought').focus();},'prompt');
+    btn.setAttribute('aria-pressed',String(angle===label));list.append(btn);
+  }
+  $('promptQuestion').textContent=angleQuestions[angle]||'';$('promptQuestion').hidden=!angleQuestions[angle];
+}
+function fillRelatedNotes(selected){
+  $('relatedNote').replaceChildren(new Option('選一則筆記（選填）',''),...state.sops.map(note=>new Option(note.title,note.id)));
+  $('relatedNote').value=selected||'';
+}
+function showEditor(id,focus=false){
+  rememberEditor();editor=id;dayEditors.set(day,id);
+  $('composer').hidden=!id;$('addEntry').hidden=id==='new';
+  if(!id)return;
+  const item=state.events.find(item=>item.id===id),draft=entryDrafts.get(editorKey(id))||item||{};
+  $('formHeading').textContent=id==='new'?'寫一則日誌':'編輯這則日誌';
+  $('experience').value=draft.body??draft.raw??'';$('thought').value=draft.thought||'';
+  $('nextStep').value=draft.nextStep||'';angle=draft.angle||'';renderAngles();
+  fillRelatedNotes(draft.sopId);$('optionalFields').open=draft.extra??Boolean(draft.nextStep||draft.sopId);
+  $('journalError').hidden=true;$('experience').removeAttribute('aria-invalid');
+  previewChecks();
+  if(focus){$('composer').scrollIntoView({block:'nearest'});$(focus==='thought'?'thought':'experience').focus({preventScroll:true});}
+}
+function showDay(){
+  reviewIndex=buildReviewIndex(state.events,allReviewRules(state.customReviewRules));
+  const items=state.events.filter(item=>item.day===day);
+  $('dayHeading').textContent=prettyDay(day,{month:'long',day:'numeric',weekday:'long'});
+  $('entryCount').textContent='日誌 '+items.length+' 則';
+  const list=$('entries');list.replaceChildren(...items.map(entryCard));
+  const legacy=state.reflections[day];$('legacy').hidden=!legacy?.text;$('legacy').open=false;
+  $('legacyText').textContent=legacy?.text||'';$('legacyPrompt').textContent=legacy?.prompt||'';
+  renderDaily();renderCalendar();
+  showEditor(dayEditors.has(day)?dayEditors.get(day):(items.length||legacy?.text||dailyLabel(state.dailyNotes?.[day])?null:'new'));
+}
+function journalContext(value){
+  const lines=value.split(/\r?\n/),characters=Array.from(lines.slice(0,2).join('\n'));
+  if(lines.length<=2 && characters.length<=110)return element('p','context',value);
+  const section=element('div','context-fold'),preview=element('p','context',characters.slice(0,110).join('').trimEnd()+'…');
+  const disclosure=element('details','source');
+  const label=element('summary','','展開完整經過');
+  disclosure.append(label,element('p','preserve',value));
+  disclosure.ontoggle=()=>{preview.hidden=disclosure.open;label.textContent=disclosure.open?'收合經過':'展開完整經過';};
+  section.append(preview,disclosure);return section;
+}
+function entryCard(item){
+  const card=element('article','panel card entry');card.id='entry-'+item.id;
+  if(!item.journalVersion && item.title && item.title!==item.body)card.append(element('h3','entry-title',item.title));
+  card.append(element('div','context-label','發生的事'),journalContext(item.body||item.raw||''));
+  const thinking=element('div','think');
+  thinking.append(element('div','thought-label',item.angle?'我的想法 · '+item.angle:'我的想法'));
+  if(item.thought)thinking.append(element('p','thought',item.thought));
+  else thinking.append(action('補上這件事帶給我的想法',()=>showEditor(item.id,'thought'),'ghost'));
+  card.append(thinking);
+  const hits=reviewIndex.byId.get(item.id)||[];
+  if(hits.length)card.append(reviewDetails(item,hits));
+  if(item.nextStep){const next=element('div','next');next.append(element('div','context-label','下次想試的做法'),element('p','preserve',item.nextStep));card.append(next);}
+  if(item.gap){const gap=element('div','next');gap.append(element('div','context-label','當時記下的改進處'),element('p','preserve',item.gap));card.append(gap);}
+  if(item.raw && item.raw!==item.body){const d=element('details','source');d.append(element('summary','','查看當時輸入的原文'),element('p','preserve',item.raw));card.append(d);}
+  const foot=element('div','footer'),note=state.sops.find(s=>s.id===item.sopId);
+  if(note)foot.append(action('相關筆記 · '+note.title,()=>goToNote(note.id),'ghost'));
+  foot.append(action('編輯日誌',()=>showEditor(item.id,true),'outline'));card.append(foot);return card;
+}
+$('addEntry').onclick=()=>showEditor('new',true);$('cancelEntry').onclick=()=>showEditor(null);
+$('experience').oninput=()=>{previewChecks();$('journalError').hidden=true;$('experience').removeAttribute('aria-invalid');};
+$('saveEntry').onclick=()=>{
+  if(!editor)return;
+  const body=$('experience').value.trim();
+  if(!body){$('journalError').textContent='先寫一句發生的事，或貼上工作對話。';$('journalError').hidden=false;$('experience').setAttribute('aria-invalid','true');$('experience').focus();return;}
+  const fresh=editor==='new',id=fresh?uid():editor,thought=$('thought').value.trim();
+  change(data=>{
+    const index=data.events.findIndex(item=>item.id===id),old=data.events[index]||{};
+    const item={...old,id,day,body,raw:old.raw??body,title:old.title||Array.from(body.split(/\r?\n/)[0]).slice(0,50).join(''),thought,angle:thought?angle:'',nextStep:$('nextStep').value.trim(),sopId:$('relatedNote').value||''};
+    if(fresh)item.journalVersion=1;
+    if(index>=0)data.events[index]=item;else data.events.unshift(item);
+  });
+  entryDrafts.delete(editorKey(editor));editor=null;dayEditors.set(day,null);showDay();
+  document.getElementById('entry-'+id)?.scrollIntoView({block:'nearest'});status('日誌已儲存');
+};
+function collectDaySummary(data,key,draft){
+  const daily=data.dailyNotes?.[key]||{},cards=[];
+  const field=(label,value)=>({label,text:String(value??'').trim()});
+  const add=(title,fields,type)=>{
+    const filled=fields.filter(f=>f.text);
+    if(filled.length)cards.push({title,fields:filled,type});
+  };
+  const highlights=[];
+  for(const point of daily.highlights||[]){
+    const label=point.label?'本日最'+point.label:'';
+    if(point.text?.trim())highlights.push(field(label,point.text));
+    else if(label)highlights.push(field('',label));
+  }
+  add('本日重點',highlights,'highlight');
+  add('學長反饋',[field('',daily.feedback)],'feedback');
+
+  const entries=data.events.filter(item=>item.day===key);
+  let draftIncluded=false;
+  if(draft && [draft.body,draft.thought,draft.nextStep].some(v=>v?.trim())){
+    const pos=entries.findIndex(e=>e.id===draft.id);
+    if(pos<0){entries.unshift(draft);draftIncluded=true;}
+    else{
+      const saved=entries[pos];
+      draftIncluded=['body','thought','angle','nextStep'].some(k=>(saved[k]??'')!==(draft[k]??''));
+      entries[pos]={...saved,...draft};
+    }
+  }
+  for(const [i,item] of entries.entries()){
+    const title=!item.journalVersion && item.title && item.title!==item.body?item.title:'';
+    const heading=entries.length>1?'工作經歷 '+(i+1):'工作經歷';
+    add(title?heading+' · '+title:heading,[
+      field('發生的事',item.body??item.raw),field(item.angle?'我的想法 · '+item.angle:'我的想法',item.thought),
+      field('當時記下的改進處',item.gap),field('下次想試的做法',item.nextStep)
+    ],'entry');
+  }
+  const legacy=data.reflections?.[key];
+  if(legacy?.text)add('當天另記的反思',[field(legacy.prompt||'',legacy.text)],'reflection');
+  return {key,cards,draftIncluded};
+}
+
+const imageSans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const imageSerif='"Noto Serif TC","Songti TC","PMingLiU",serif';
+const glyphs=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
+function wrapImageText(ctx,text,width){
+  const lines=[];
+  for(const paragraph of text.replace(/\r\n?/g,'\n').split('\n')){
+    if(!paragraph){lines.push('');continue;}
+    let line='',partWidth=0;
+    function append(token,measured){
+      if(line && partWidth+measured>width){
+        lines.push(line.trimEnd());line='';partWidth=0;
+        if(!token.trim())return;
+      }
+      line+=token;partWidth+=measured;
+    }
+    // Keep Latin words together when possible and wrap Chinese and emoji by grapheme.
+    for(const span of paragraph.match(/[\x21-\x7E]+|[^\x21-\x7E]+/gu)||[]){
+      const spanWidth=ctx.measureText(span).width;
+      if(/^[\x21-\x7E]/.test(span) && spanWidth<=width){append(span,spanWidth);continue;}
+      const characters=glyphs?glyphs.segment(span):span;
+      for(const char of characters){
+        const token=(char.segment??char).replace(/\t/g,'    ');
+        append(token,ctx.measureText(token).width);
+      }
+    }
+    if(line)lines.push(line.trimEnd());
+  }
+  return lines;
+}
+
+async function renderDayPng(summary){
+  const width=720,margin=38,cardWidth=width-2*margin,padding=24,inner=cardWidth-2*padding;
+  const titleFont='700 25px '+imageSerif,labelFont='700 17px '+imageSans,bodyFont='400 22px '+imageSans;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('canvas unavailable');
+  let y=165;
+  const layouts=summary.cards.map(card=>{
+    const top=y,blocks=[];
+    y+=padding;
+    function block(text,font,lineHeight,ink){
+      ctx.font=font;
+      const lines=wrapImageText(ctx,text,inner-4);
+      blocks.push({top:y,font,lineHeight,ink,lines});y+=lines.length*lineHeight;
+    }
+    block(card.title,titleFont,35,'#244534');y+=9;
+    for(const [i,f] of card.fields.entries()){
+      if(i)y+=16;
+      if(f.label){block(f.label,labelFont,26,'#526949');y+=2;}
+      block(f.text,bodyFont,34,'#233d32');
+    }
+    y+=padding-4;
+    const height=y-top;y+=18;
+    return {top,height,type:card.type,blocks};
+  });
+  const height=y+24;
+  function paint(scale){
+    canvas.width=Math.max(1,Math.floor(width*scale));
+    canvas.height=Math.max(1,Math.ceil(height*scale));
+    ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+    ctx.fillStyle='#f4f3ea';ctx.fillRect(0,0,width,height);
+    ctx.fillStyle='#294c3c';ctx.fillRect(0,0,width,9);
+    ctx.textBaseline='top';ctx.textAlign='left';
+    ctx.fillStyle='#385e46';ctx.fillRect(margin,34,17,22);
+    ctx.fillStyle='#d6be79';ctx.fillRect(margin+3,34,2,22);
+    ctx.font='600 17px '+imageSans;ctx.fillStyle='#375540';ctx.fillText('工作手記',margin+26,34);
+    ctx.textAlign='right';ctx.fillStyle='#506655';ctx.font='500 18px '+imageSans;
+    ctx.fillText(summary.key.replace(/-/g,'.')+'  '+prettyDay(summary.key,{weekday:'long'}),width-margin,35);
+    ctx.textAlign='left';ctx.font='700 50px '+imageSerif;ctx.fillStyle='#203e30';ctx.fillText('本日總結',margin,75);
+    ctx.fillStyle='#c9d2c4';ctx.fillRect(margin,143,cardWidth,1.5);
+    ctx.fillStyle='#bc9a51';ctx.fillRect(margin,141,52,4);
+    for(const card of layouts){
+      const tint=card.type==='feedback'?'#ebf0e5':'#fffef8';
+      ctx.fillStyle=tint;ctx.fillRect(margin,card.top,cardWidth,card.height);
+      ctx.strokeStyle='#d5dbcf';ctx.lineWidth=1;ctx.strokeRect(margin+.5,card.top+.5,cardWidth-1,card.height-1);
+      ctx.fillStyle=card.type==='highlight'?'#b2944d':'#72906f';
+      ctx.fillRect(margin,card.top+padding,4,28);
+      for(const block of card.blocks){
+        ctx.font=block.font;ctx.fillStyle=block.ink;
+        block.lines.forEach((line,i)=>ctx.fillText(line,margin+padding,block.top+i*block.lineHeight,inner));
+      }
+    }
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG encoding failed')),'image/png'));
+  }
+  // Keep one image on devices with smaller canvas limits, scaling down only as needed.
+  const scale=Math.min(1.5,16380/height,Math.sqrt(12000000/(width*height)));
+  try{
+    try{return await paint(scale);}catch{return await paint(scale/2);}
+  }finally{canvas.width=canvas.height=1;}
+}
+
+let summaryUrl='';
+const exportButton=$('exportDay'),preview=$('exportDialog');
+$('closeExport').onclick=()=>preview.close();
+preview.addEventListener('close',()=>{
+  $('summaryImage').removeAttribute('src');$('downloadDay').removeAttribute('href');
+  if(summaryUrl)URL.revokeObjectURL(summaryUrl);
+  summaryUrl='';
+});
+exportButton.onclick=async()=>{
+  const key=day,draft=editor?{id:editor,body:$('experience').value.trim(),thought:$('thought').value.trim(),angle,nextStep:$('nextStep').value.trim()}:null;
+  const summary=collectDaySummary(state,key,draft);
+  if(!summary.cards.length){notify('這一天還沒有內容。先寫一項本日重點、學長反饋或日誌，再匯出圖片。');return;}
+  exportButton.disabled=true;
+  try{
+    const blob=await renderDayPng(summary);summaryUrl=URL.createObjectURL(blob);
+    const image=$('summaryImage'),link=$('downloadDay');
+    image.alt=key+' 本日總結';image.src=summaryUrl;
+    link.href=summaryUrl;link.download='工作日誌_'+key+'_本日總結.png';
+    $('exportDraftHint').hidden=!summary.draftIncluded;
+    preview.showModal();
+  }catch{
+    if(summaryUrl)URL.revokeObjectURL(summaryUrl);summaryUrl='';
+    notify('圖片產生失敗，請重新匯出，或用瀏覽器開啟 HTML 後再試。');
+  }finally{exportButton.disabled=false;}
+};
+
+const cloudConfigKey=KEY+'.pairing';
+let pairing=null, linking=false, syncing=false, syncTimer, rerun=false;
+const sameRecord=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+function parsePairing(text){
+  const match=/^(https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+\/s|macros\/s)\/[\w-]+\/exec)#([a-f0-9]{64})$/i.exec(text.trim());
+  if(!match)throw Error('請貼上試算表「工作手記 → 取得配對碼」顯示的整段文字。');
+  return {url:match[1],token:match[2]};
+}
+function dayRecords(data){
+  const map=new Map();
+  for(const [type,list,field] of [['event',data.events,'id'],['note',data.sops,'id'],['rule',data.customReviewRules||[],'key']]){
+    for(const item of list)map.set(type+':'+item[field],item);
+  }
+  for(const [type,group] of [['day',data.dailyNotes],['reflection',data.reflections]]){
+    for(const [date,value] of Object.entries(group||{}))map.set(type+':'+date,value);
+  }
+  return map;
+}
+function validateIncoming(key,v){
+  const [type,id]=key.split(/:(.*)/);
+  const txt=field=>v[field]==null||typeof v[field]==='string';
+  const lines=field=>v[field]==null||Array.isArray(v[field])&&v[field].every(x=>typeof x==='string');
+  const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+  let valid=v&&typeof v==='object'&&!Array.isArray(v)&&id&&id!=='undefined';
+  if(valid)switch(type){
+    case 'event':valid=v.id===id&&date(v.day)&&['body','raw','thought','title','nextStep','angle'].every(txt);break;
+    case 'note':valid=v.id===id&&typeof v.title==='string'&&['content','source'].every(txt)&&lines('steps');break;
+    case 'day':valid=date(id)&&txt('feedback')&&Array.isArray(v.highlights)&&v.highlights.every(p=>p&&typeof p.id==='string'&&typeof p.label==='string'&&typeof p.text==='string');break;
+    case 'reflection':valid=date(id)&&txt('text')&&txt('prompt');break;
+    case 'rule':valid=v.key===id&&typeof v.name==='string'&&Array.isArray(v.aliases)&&lines('aliases')&&txt('standard');break;
+    default:valid=false;
+  }
+  if(!valid)throw Error('紀錄格式不完整，請檢查資料來源。');
+}
+function setDayRecords(data,map){
+  for(const [key,value] of map)validateIncoming(key,value);
+  data.events=[];data.sops=[];data.customReviewRules=[];
+  data.dailyNotes={};data.reflections={};data.notebookInitialized=true;
+  for(const [key,value] of map){
+    const cut=key.indexOf(':'),id=key.slice(cut+1);
+    switch(key.slice(0,cut)){
+      case 'event': data.events.push(value);break;
+      case 'note': data.sops.push(value);break;
+      case 'rule': data.customReviewRules.push(value);break;
+      case 'day': data.dailyNotes[id]=value;break;
+      case 'reflection': data.reflections[id]=value;break;
+    }
+  }
+}
+function syncInfo(data,url){
+  return data._sheetSync?.url===url?data._sheetSync:{url,base:[],conflicts:[]};
+}
+function diffForCloud(local,info){
+  const base=new Map(info.base),paused=new Set(info.conflicts),changes=[];
+  for(const key of new Set([...local.keys(),...base.keys()])){
+    const before=base.get(key)??null,after=local.get(key)??null;
+    if(paused.has(key)||sameRecord(before,after))continue;
+    const seedIndex=/^note:starting-note-(\d+)$/.exec(key);
+    const seed=!!seedIndex && sameRecord(after,{...startingNotes[Number(seedIndex[1])],id:key.slice(5)});
+    changes.push({key,before,after,seed});
+  }
+  return changes;
+}
+function reconcileSheet(current,sent,remote,info,rejected){
+  const base=new Map(info.base),previousConflicts=new Set([...info.conflicts,...rejected]);
+  const merged=new Map(),conflicts=[];
+  const unsentKeys=[...current.keys()].filter(key=>!remote.has(key));
+  for(const key of new Set([...unsentKeys,...remote.keys(),...sent.keys(),...base.keys()])){
+    const here=current.get(key)??null,there=remote.get(key)??null;
+    const editedDuringRequest=!sameRecord(here,sent.get(key));
+    const diverged=editedDuringRequest&&!sameRecord(there,sent.get(key))&&!sameRecord(there,base.get(key));
+    const conflict=!sameRecord(here,there)&&(previousConflicts.has(key)||diverged);
+    const keep=editedDuringRequest||conflict?here:there;
+    if(keep!==null)merged.set(key,keep);
+    if(conflict)conflicts.push(key);
+  }
+  return {merged,conflicts};
+}
+function requestSheet(config,changes){
+  return new Promise((resolve,reject)=>{
+    const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+    const frame=document.createElement('iframe'),form=document.createElement('form');
+    frame.name='sheet_'+nonce;frame.hidden=true;frame.title='連線至私人試算表';
+    form.method='POST';form.action=config.url;form.target=frame.name;form.hidden=true;form.acceptCharset='UTF-8';
+    for(const [name,value] of Object.entries({origin:location.origin,nonce,token:config.token,changes:JSON.stringify(changes)})){
+      const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;form.append(field);
+    }
+    function cleanup(){clearTimeout(timeout);window.removeEventListener('message',receive);form.remove();frame.remove();}
+    function receive(e){
+      const reply=e.data;
+      if(reply?.kind!=='work-notes-sheet-v1'||reply.nonce!==nonce)return;
+      if(!/^https:\/\/(?:script\.google\.com|(?:[\w-]+\.)*script\.googleusercontent\.com|[\w-]+-script\.googleusercontent\.com)$/i.test(e.origin))return;
+      let source=e.source;
+      try{while(source && source!==frame.contentWindow && source!==source.parent)source=source.parent;}catch{return;}
+      if(source!==frame.contentWindow)return;
+      cleanup();
+      if(reply.result?.ok)resolve(reply.result);else reject(Error(reply.result?.message||'試算表未完成同步。'));
+    }
+    const timeout=setTimeout(()=>{cleanup();reject(Error('Google 未回應。請確認網路、部署為「任何人」，並允許此網站載入 Google 的內嵌頁面。'));},45000);
+    window.addEventListener('message',receive);document.body.append(frame,form);
+    try{form.submit();}catch(error){cleanup();reject(error);}
+  });
+}
+
+function cloudStatus(short,detail){
+  $('cloudStatus').textContent=short;$('cloudMessage').textContent=detail||short;
+}
+function updateCloudPanel(){
+  $('cloudPairForm').hidden=!!pairing;$('cloudConnected').hidden=!pairing;
+  $('cloudCode').disabled=linking;$('cloudPair').disabled=linking;
+  $('syncNow').disabled=syncing;$('disconnectCloud').disabled=syncing;
+  const list=$('cloudConflicts');list.replaceChildren();
+  if(!pairing)return;
+  const info=syncInfo(state,pairing.url),base=new Map(info.base),local=dayRecords(state);
+  for(const key of info.conflicts){
+    const here=local.get(key),there=base.get(key);
+    const row=element('section','cloud-conflict');
+    const describe=v=>v?Object.entries(v).filter(([field])=>!['id','key','sopId','journalVersion','raw','source'].includes(field))
+      .map(([,value])=>Array.isArray(value)?value.map(x=>typeof x==='object'?[x.label,x.text].filter(Boolean).join('：'):x).join('\n'):value).filter(Boolean).join('\n')||v.source||v.raw||v.title:'（已刪除）';
+    row.append(element('strong','','同一筆紀錄有兩個版本'),element('p','small','本機'),element('pre','',describe(here)),element('p','small','雲端'),element('pre','',describe(there)));
+    for(const [label,useLocal] of [['採用本機版本',true],['採用雲端版本',false]]){
+      const button=action(label,()=>{
+        if(syncing)return;
+        const fresh=readState(),meta=syncInfo(fresh,pairing.url),records=dayRecords(fresh);
+        if(!meta.conflicts.includes(key)||!sameRecord(records.get(key),here)||!sameRecord(new Map(meta.base).get(key),there)){
+          state=fresh;updateCloudPanel();return;
+        }
+        if(!useLocal){if(there)records.set(key,there);else records.delete(key);setDayRecords(fresh,records);}
+        meta.conflicts=meta.conflicts.filter(k=>k!==key);fresh._sheetSync=meta;
+        localStorage.setItem(KEY,JSON.stringify(fresh));state=fresh;
+        refreshCloudView();updateCloudPanel();scheduleSheet(0);
+      });button.disabled=syncing;row.append(button);
+    }
+    list.append(row);
+  }
+}
+function refreshCloudView(){
+  rememberEditor();showDay();renderBook();
+  if(!$('reviewPage').hidden)showReview();
+}
+function scheduleSheet(delay=1400){
+  if(!pairing||inMemory)return;
+  clearTimeout(syncTimer);syncTimer=setTimeout(syncSheet,delay);
+}
+function savedRecordOpen(){
+  return Boolean((editor&&editor!=='new'&&!$('journal').hidden)||
+    (noteEdit&&$('noteDialog').open)||(editingRule&&$('ruleDialog').open));
+}
+async function syncSheet(){
+  if(!pairing||inMemory)return;
+  if(syncing){rerun=true;return;}
+  if(savedRecordOpen()){cloudStatus('等編輯完成','儲存或收起目前編輯的紀錄後會繼續同步。');return;}
+  syncing=true;cloudStatus('同步中…');updateCloudPanel();
+  const config=pairing;
+  async function exchange(){
+    if(localStorage.getItem(cloudConfigKey)!==config.url+'#'+config.token)return;
+    const start=readState(),sent=dayRecords(start),info=syncInfo(start,config.url);
+    const response=await requestSheet(config,diffForCloud(sent,info));
+    if(localStorage.getItem(cloudConfigKey)!==config.url+'#'+config.token)return;
+    if(savedRecordOpen()){cloudStatus('等編輯完成','儲存或收起目前編輯的紀錄後會繼續同步。');return;}
+    const fresh=readState(),local=dayRecords(fresh),remote=new Map(response.records);
+    const {merged,conflicts}=reconcileSheet(local,sent,remote,info,response.conflicts);
+    const visibleChanged=[...new Set([...local.keys(),...merged.keys()])].some(k=>!sameRecord(local.get(k),merged.get(k)));
+    setDayRecords(fresh,merged);
+    fresh._sheetSync={url:config.url,base:response.records,conflicts};
+    localStorage.setItem(KEY,JSON.stringify(fresh));state=fresh;
+    if(visibleChanged)refreshCloudView();
+    if(conflicts.length)cloudStatus('有版本待選','有 '+conflicts.length+' 筆紀錄在兩台裝置都改過，請在下方選擇要保留的版本。');
+    else if(diffForCloud(merged,fresh._sheetSync).length){rerun=true;cloudStatus('等待同步');}
+    else cloudStatus('已同步','已同步至 Google 試算表 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));
+  }
+  try{
+    if(navigator.locks?.request)await navigator.locks.request(KEY+'.cloud-write',exchange);
+    else await exchange();
+  }catch(e){rerun=false;cloudStatus('同步待重試',e.message+' 本機紀錄仍可繼續編輯。');}
+  finally{syncing=false;updateCloudPanel();if(rerun){rerun=false;scheduleSheet(350);}}
+}
+function loadPairing(){
+  try{const raw=localStorage.getItem(cloudConfigKey);pairing=raw?parsePairing(raw):null;}catch{pairing=null;}
+  if(pairing){cloudStatus('等待同步');scheduleSheet(0);}else cloudStatus('雲端同步','目前儲存在這個瀏覽器。');
+  updateCloudPanel();
+}
+$('openCloud').onclick=()=>{updateCloudPanel();$('cloudDialog').showModal();};
+$('closeCloud').onclick=()=>$('cloudDialog').close();
+$('cloudPairForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(linking)return;
+  try{
+    if(inMemory)throw Error('請允許瀏覽器儲存網站資料後重新開啟。');
+    const code=$('cloudCode').value.trim(),config=parsePairing(code);
+    if(location.protocol!=='https:')throw Error('請在 GitHub Pages 的 HTTPS 網址開啟工作手記再配對。');
+    linking=true;updateCloudPanel();cloudStatus('連線中…','正在確認配對碼及試算表。');
+    await requestSheet(config,[]);
+    localStorage.setItem(cloudConfigKey,code);pairing=config;$('cloudCode').value='';
+    await syncSheet();
+  }catch(e){cloudStatus(pairing?'同步待重試':'雲端同步',e.message);}
+  finally{linking=false;updateCloudPanel();}
+};
+$('disconnectCloud').onclick=()=>{
+  localStorage.removeItem(cloudConfigKey);clearTimeout(syncTimer);pairing=null;loadPairing();
+};
+$('syncNow').onclick=()=>scheduleSheet(0);
+for(const id of ['noteDialog','ruleDialog'])$(id).addEventListener('close',()=>scheduleSheet());
+for(const id of ['cancelEntry','journalTab','reviewTab','bookTab','today','dayPicker','pastDays','calendar','history']){
+  $(id).addEventListener(id==='dayPicker'||id==='pastDays'?'change':'click',()=>scheduleSheet());
+}
+window.addEventListener('online',()=>scheduleSheet(0));
+window.addEventListener('focus',()=>scheduleSheet(700));
+window.addEventListener('storage',e=>{if(e.key===cloudConfigKey)loadPairing();});
+$('saveBackup').onclick=()=>{
+  const data={...state};delete data._sheetSync;
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  link.href=url;link.download='工作手記_'+dateKey(new Date())+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
+};
+$('readBackup').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data.events)||!Array.isArray(data.sops)||!data.reflections||typeof data.reflections!=='object'||Array.isArray(data.reflections))throw Error('無法辨識這份工作手記備份。');
+    const incoming=dayRecords(data);
+    for(const [key,item] of incoming)validateIncoming(key,item);
+    let added=0,skipped=0;
+    change(fresh=>{
+      const records=dayRecords(fresh);
+      for(const [key,item] of incoming){if(!records.has(key)){records.set(key,item);added++;}else if(!sameRecord(records.get(key),item))skipped++;}
+      setDayRecords(fresh,records);
+    });
+    refreshCloudView();$('backupMessage').textContent='已匯入 '+added+' 筆。'+(skipped?'另有 '+skipped+' 筆識別碼相同但內容不同，保留原有版本。':'');
+  }catch(error){$('backupMessage').textContent=error.message;}
+  e.target.value='';
+};
+loadPairing();
+
+onJournalChanged=()=>{if(pairing&&!inMemory){cloudStatus('等待同步');scheduleSheet();}};
+showDay();renderBook();
+</script></body></html>
