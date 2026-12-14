@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#f7f6ef">
 <title>工作手記｜工作日誌與筆記本</title>
 <style>
-:root{--ink:#263d32;--green:#305640;--muted:#59695c;--sage:#e8eee2;--line:#d8ded1;--paper:#fffffa;--bg:#f5f5ee;--amber:#c19542;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","PingFang TC","Microsoft JhengHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}input,select,textarea{background:#fffefa;border:1px solid #bdc9bc;border-radius:7px;padding:10px 13px;width:100%}textarea{resize:vertical;display:block;line-height:1.7}input::placeholder,textarea::placeholder{color:#748175}button{border:0;background:none;border-radius:6px}button:focus-visible,summary:focus-visible{outline:3px solid #ad7e2e;outline-offset:3px}input:focus,textarea:focus,select:focus{outline:2px solid #77947b;outline-offset:1px}
-[hidden]{display:none!important}p,h1,h2,h3,h4{margin:0}h1,h2,h3,h4{line-height:1.4}.shell{width:min(1110px,calc(100% - 76px));margin:auto}.bar{background:#233f32;color:#f4f6e9}.bar-in{height:66px;display:flex;align-items:center;gap:46px}.brand{display:flex;align-items:center;gap:12px;font:700 1.33rem var(--serif);letter-spacing:.09em;white-space:nowrap}.mark{display:inline-block;background:#749071;width:27px;height:32px;border-left:4px solid #b2c4a0;border-radius:2px 5px 5px 2px;position:relative}.mark:after{content:"";position:absolute;top:10px;left:6px;width:11px;height:2px;background:#f5dda1;box-shadow:0 5px 0 #f5dda1}
-nav{display:flex;align-self:stretch;gap:3px}nav button{border-radius:0;color:#d9e5d7;position:relative;padding:0 17px;font-weight:600}nav button:hover,nav button[aria-current=page]{background:#355440;color:white}nav button[aria-current=page]:after{content:"";position:absolute;bottom:0;height:3px;left:15px;right:15px;background:#e6c475}.storage{margin-left:auto;color:#d5e2d1;font-size:.8rem}.icon{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}.icon+span,button .icon+span{margin-left:6px}
-main{padding-bottom:60px}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px 0 23px}.hero h1{font:700 clamp(2rem,4vw,3rem)/1.2 var(--serif);letter-spacing:.05em}.hero p{margin-top:6px;color:var(--muted);font-size:.95rem}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #2a482407}.side{padding:18px}.side h2{font-size:1.02rem}.side hr{border:0;border-top:1px solid var(--line);margin:17px 0}.side-heading,.row,.actions,.between,.date-bar{display:flex;align-items:center;gap:9px}.between,.side-heading,.date-bar{justify-content:space-between}.actions{flex-wrap:wrap;justify-content:flex-end;margin-top:16px}.primary,.outline,.ghost{font-size:.91rem;font-weight:650;padding:8px 14px}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#244532}.outline{border:1px solid #b3c4b4;background:#fffefa}.outline:hover,.ghost:hover,.icon-btn:hover{background:var(--sage)}.ghost{color:var(--green)}.icon-btn{width:32px;height:32px;padding:0;display:inline-grid;place-items:center}.small{font-size:.83rem;color:var(--muted)}.warn{background:#fff0c9;color:#70521d;padding:9px 20px;text-align:center}.section-top{margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-top h2{font:700 1.45rem var(--serif)}.count{font:500 .82rem/1.3 "Inter",sans-serif;color:var(--muted);margin-left:8px;white-space:nowrap}.date-bar{margin:10px 0 5px}.date-bar strong{font-size:.92rem}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;text-align:center}.weekday{font-size:.72rem;color:var(--muted);line-height:26px}.calday{height:32px;padding:0;position:relative;font-size:.83rem;font-variant-numeric:tabular-nums}.calday:hover,.history:hover{background:var(--sage)}.calday[aria-pressed=true],.category[aria-pressed=true]{background:var(--green);color:white}.calday.today{font-weight:800;text-decoration:underline;text-underline-offset:3px}.calday.has-entry:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--amber)}.recent{margin-top:7px}.history,.category{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:6px 9px;gap:7px}.history{font-size:.86rem}.history[aria-current=date]{background:var(--sage)}.history small,.category small{font-size:.74rem}.history small{color:var(--muted)}.side .small.empty{margin-top:7px}.mobile-day{display:none}
-.card{margin-bottom:15px;padding:21px 24px}.card h3,dialog h2{font-size:1.12rem}.composer .topline{margin-bottom:15px}.field{display:block;font-size:.92rem;font-weight:650;margin:12px 0}.field input,.field select,.field textarea{display:block;font-weight:400;margin-top:5px}.think{background:#edf2e6;border:1px solid #d9e3cf;border-left:4px solid #739169;border-radius:8px;padding:12px 16px}.think .field{margin:0}.prompts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.prompt{background:#fafcf6;border:1px solid #bfcdb7;border-radius:18px;padding:3px 10px;color:#496146;font-size:.8rem}.prompt[aria-pressed=true]{background:#446644;color:white;border-color:#446644}.prompt-q{font-size:.86rem;margin:4px 0 7px;color:#465e42}.extra{margin-top:12px}.extra>summary,.source>summary,.legacy>summary{font-size:.88rem;color:var(--muted);cursor:pointer}.entry .context{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}.context-fold{margin-bottom:12px}.context-fold .context{margin-bottom:4px}.context-fold .source{margin-top:0}.entry .context-label,.thought-label{font-size:.83rem;font-weight:650;color:#576a55}.entry .thought{white-space:pre-wrap;overflow-wrap:anywhere;font:600 1.15rem/1.7 var(--serif);margin-top:3px}.entry .think{margin-top:5px}.next{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.entry .footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}.entry-title{margin:0 0 8px;overflow-wrap:anywhere}.source{margin:9px 0}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.source p,.legacy p{margin-top:7px}.error{font-size:.9rem;color:#8e3826;margin-top:8px}
-.book-side .side-heading{margin-bottom:10px}.category{padding:8px 11px;margin:3px 0;font-weight:550}.category:hover{background:#e2eadd}.category[aria-pressed=true]:hover{background:var(--green)}.search{display:flex;align-items:center;gap:8px;border:1px solid #bac6b6;border-radius:7px;background:#fffefa;padding:0 10px}.search input{border:0;background:transparent;min-width:0;padding:8px 0;font-size:.9rem}.search:focus-within{outline:2px solid #77947b}.search input:focus{outline:none}.book-list{padding:18px 23px}.note-group+.note-group{margin-top:22px}.note-group h3{font-size:.83rem;letter-spacing:.06em;color:#576b52;margin-bottom:5px}.note{padding:10px 0;border-top:1px solid var(--line)}.note summary,.note-line{font-size:1rem;font-weight:650;overflow-wrap:anywhere}.note summary{cursor:pointer}.note summary:hover{color:#4f7255}.steps{padding-left:1.7rem;margin:7px 0}.steps li{padding:2px 0}.steps li::marker{color:#667c5c;font-weight:700}.note-body{margin-top:7px;padding-left:1.15rem}.note-tools{text-align:right}.note-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.note .edit{font-size:.79rem;color:var(--muted);font-weight:500;padding:4px 8px;flex:none}.note .edit:hover{background:var(--sage)}.empty{color:var(--muted);font-size:.9rem}.notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:#294a35;color:white;border-radius:8px;box-shadow:0 4px 16px #1d321b26;font-size:.9rem;z-index:5}.notice:not(:empty){padding:9px 18px}.notice:empty{display:none}
+:root{--ink:#263d32;--green:#305640;--muted:#59695c;--sage:#e8eee2;--line:#d8ded1;--paper:#fffffa;--bg:#f5f5ee;--amber:#c19542;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.65 var(--sans)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}input,select,textarea{background:#fffefa;border:1px solid #bdc9bc;border-radius:7px;padding:10px 13px;width:100%}textarea{resize:vertical;display:block;line-height:1.7}input::placeholder,textarea::placeholder{color:#748175}button{border:0;background:none;border-radius:6px}button:focus-visible,summary:focus-visible{outline:3px solid #ad7e2e;outline-offset:3px}input:focus,textarea:focus,select:focus{outline:2px solid #77947b;outline-offset:1px}
+[hidden]{display:none!important}p,h1,h2,h3,h4{margin:0}h1,h2,h3,h4{line-height:1.4}.shell{width:min(1110px,calc(100% - 76px));margin:auto}.bar{background:#233f32;color:#f4f6e9}.bar-in{height:66px;display:flex;align-items:center;gap:46px}.brand{display:flex;align-items:center;gap:12px;font:700 1.33rem var(--sans);letter-spacing:.09em;white-space:nowrap}.mark{display:inline-block;background:#749071;width:27px;height:32px;border-left:4px solid #b2c4a0;border-radius:2px 5px 5px 2px;position:relative}.mark:after{content:"";position:absolute;top:10px;left:6px;width:11px;height:2px;background:#f5dda1;box-shadow:0 5px 0 #f5dda1}
+nav{display:flex;align-self:stretch;gap:3px}nav button{border-radius:0;color:#d9e5d7;position:relative;padding:0 17px;font-weight:700}nav button:hover,nav button[aria-current=page]{background:#355440;color:white}nav button[aria-current=page]:after{content:"";position:absolute;bottom:0;height:3px;left:15px;right:15px;background:#e6c475}.storage{margin-left:auto;color:#d5e2d1;font-size:.8rem}.icon{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}.icon+span,button .icon+span{margin-left:6px}
+main{padding-bottom:60px}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:32px 0 23px}.hero h1{font:700 clamp(2rem,4vw,3rem)/1.2 var(--sans);letter-spacing:.05em}.hero p{margin-top:6px;color:var(--muted);font-size:.95rem}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #2a482407}.side{padding:18px}.side h2{font-size:1.02rem}.side hr{border:0;border-top:1px solid var(--line);margin:17px 0}.side-heading,.row,.actions,.between,.date-bar{display:flex;align-items:center;gap:9px}.between,.side-heading,.date-bar{justify-content:space-between}.actions{flex-wrap:wrap;justify-content:flex-end;margin-top:16px}.primary,.outline,.ghost{font-size:.91rem;font-weight:700;padding:8px 14px}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#244532}.outline{border:1px solid #b3c4b4;background:#fffefa}.outline:hover,.ghost:hover,.icon-btn:hover{background:var(--sage)}.ghost{color:var(--green)}.icon-btn{width:32px;height:32px;padding:0;display:inline-grid;place-items:center}.small{font-size:.83rem;color:var(--muted)}.warn{background:#fff0c9;color:#70521d;padding:9px 20px;text-align:center}.section-top{margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-top h2{font:700 1.45rem var(--sans)}.count{font:700 .82rem/1.3 var(--sans);color:var(--muted);margin-left:8px;white-space:nowrap}.date-bar{margin:10px 0 5px}.date-bar strong{font-size:.92rem}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;text-align:center}.weekday{font-size:.72rem;color:var(--muted);line-height:26px}.calday{height:32px;padding:0;position:relative;font-size:.83rem;font-variant-numeric:tabular-nums}.calday:hover,.history:hover{background:var(--sage)}.calday[aria-pressed=true],.category[aria-pressed=true]{background:var(--green);color:white}.calday.today{font-weight:700;text-decoration:underline;text-underline-offset:3px}.calday.has-entry:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--amber)}.recent{margin-top:7px}.history,.category{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:6px 9px;gap:7px}.history{font-size:.86rem}.history[aria-current=date]{background:var(--sage)}.history small,.category small{font-size:.74rem}.history small{color:var(--muted)}.side .small.empty{margin-top:7px}.mobile-day{display:none}
+.card{margin-bottom:15px;padding:21px 24px}.card h3,dialog h2{font-size:1.12rem}.composer .topline{margin-bottom:15px}.field{display:block;font-size:.92rem;font-weight:700;margin:12px 0}.field input,.field select,.field textarea{display:block;font-weight:700;margin-top:5px}.think{background:#edf2e6;border:1px solid #d9e3cf;border-left:4px solid #739169;border-radius:8px;padding:12px 16px}.think .field{margin:0}.prompts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.prompt{background:#fafcf6;border:1px solid #bfcdb7;border-radius:18px;padding:3px 10px;color:#496146;font-size:.8rem}.prompt[aria-pressed=true]{background:#446644;color:white;border-color:#446644}.prompt-q{font-size:.86rem;margin:4px 0 7px;color:#465e42}.extra{margin-top:12px}.extra>summary,.source>summary,.legacy>summary{font-size:.88rem;color:var(--muted);cursor:pointer}.entry .context{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}.context-fold{margin-bottom:12px}.context-fold .context{margin-bottom:4px}.context-fold .source{margin-top:0}.entry .context-label,.thought-label{font-size:.83rem;font-weight:700;color:#576a55}.entry .thought{white-space:pre-wrap;overflow-wrap:anywhere;font:700 1.15rem/1.7 var(--sans);margin-top:3px}.entry .think{margin-top:5px}.next{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.entry .footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}.entry-title{margin:0 0 8px;overflow-wrap:anywhere}.source{margin:9px 0}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.source p,.legacy p{margin-top:7px}.error{font-size:.9rem;color:#8e3826;margin-top:8px}
+.book-side .side-heading{margin-bottom:10px}.category{padding:8px 11px;margin:3px 0;font-weight:700}.category:hover{background:#e2eadd}.category[aria-pressed=true]:hover{background:var(--green)}.search{display:flex;align-items:center;gap:8px;border:1px solid #bac6b6;border-radius:7px;background:#fffefa;padding:0 10px}.search input{border:0;background:transparent;min-width:0;padding:8px 0;font-size:.9rem}.search:focus-within{outline:2px solid #77947b}.search input:focus{outline:none}.book-list{padding:18px 23px}.note-group+.note-group{margin-top:22px}.note-group h3{font-size:.83rem;letter-spacing:.06em;color:#576b52;margin-bottom:5px}.note{padding:10px 0;border-top:1px solid var(--line)}.note summary,.note-line{font-size:1rem;font-weight:700;overflow-wrap:anywhere}.note summary{cursor:pointer}.note summary:hover{color:#4f7255}.steps{padding-left:1.7rem;margin:7px 0}.steps li{padding:2px 0}.steps li::marker{color:#667c5c;font-weight:700}.note-body{margin-top:7px;padding-left:1.15rem}.note-tools{text-align:right}.note-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.note .edit{font-size:.79rem;color:var(--muted);font-weight:700;padding:4px 8px;flex:none}.note .edit:hover{background:var(--sage)}.empty{color:var(--muted);font-size:.9rem}.notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:#294a35;color:white;border-radius:8px;box-shadow:0 4px 16px #1d321b26;font-size:.9rem;z-index:5}.notice:not(:empty){padding:9px 18px}.notice:empty{display:none}
 dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:88vh;max-height:88dvh;border:1px solid #c3cdbd;border-radius:13px;background:var(--paper);box-shadow:0 18px 80px #12291b40}dialog::backdrop{background:#10251a66}.dialog-head{padding:15px 20px;border-bottom:1px solid var(--line)}.dialog-body{padding:6px 20px 20px}.dialog-body .actions{margin-top:18px}
 @media(max-width:800px){.shell{width:calc(100% - 38px)}.layout{grid-template-columns:208px minmax(0,1fr);gap:14px}.side{padding:13px}.card,.book-list{padding:17px}.bar-in{gap:20px}}
 @media(max-width:650px){.shell{width:calc(100% - 28px)}.bar-in{height:54px;gap:12px}.brand{font-size:1.11rem;gap:7px}.mark{width:22px;height:27px}.mark:after{left:3px}.storage{display:none}nav{margin-left:auto}nav button{padding:0 8px;font-size:.9rem}nav button:after{left:6px;right:6px}.hero{padding:22px 0 16px}.hero h1{font-size:2rem}.hero p{font-size:.86rem}.layout{display:flex;flex-direction:column;gap:12px}.layout>*{width:100%}.journal-side .recent-days{display:none}.mobile-day{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.mobile-day input,.mobile-day select{font-size:.84rem;padding:6px 8px;width:auto;max-width:100%}.book-side .side-heading,.book-side hr{display:none}.categories{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.category{width:auto;padding:3px 8px;font-size:.8rem;gap:4px}.card,.book-list{padding:15px}.think{padding:10px}.section-top{margin-bottom:9px}.section-top h2{font-size:1.2rem}.book-side{padding:10px}.primary,.outline,.ghost{padding:7px 10px}.hero .primary{white-space:nowrap}.entry .thought{font-size:1.06rem}}
 .auto-check{margin:10px 0 15px;border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:#fafbf6}.auto-check h4{font-size:.87rem;color:var(--green)}.input-help{margin:-3px 0 12px}.input-help p{font-size:.87rem;color:var(--muted)}.check-block{border-top:1px solid var(--line);padding:9px 0}.auto-check .check-block:first-child{border:0}.entry .check-list{margin-top:12px}.check-heading,.check-counts,.review-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.check-heading strong{font-size:.94rem}.grade{font-size:.83rem;padding:2px 9px;border-radius:6px;white-space:nowrap;background:#e9ede7;color:#405241}.grade.miss{background:#f7e6d5;color:#70401f}.grade.met{background:#e2eddf;color:#35563b}.check-reason,.check-action{font-size:.91rem;margin:4px 0;overflow-wrap:anywhere}.check-action{color:var(--green)}.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.review-grid .card{margin:0}.review-title{font-size:1.15rem;margin-bottom:4px}.check-counts{margin:12px 0}.review-row{border-top:1px solid var(--line);padding:5px 0;flex-wrap:nowrap}.review-row button{text-align:left;overflow-wrap:anywhere}.check-block .ghost{font-size:.85rem}.check-block .source{margin-bottom:1px}@media(max-width:650px){.review-grid{grid-template-columns:1fr}.bar-in{gap:5px}nav button{padding:0 6px}nav .icon{display:none}nav button .icon+span{margin:0}.brand{font-size:1.03rem}}
-.daily-notes{padding:17px 20px 10px}.daily-notes.daily-feedback{padding-bottom:18px}.daily-feedback textarea{margin-top:10px}.daily-notes textarea{field-sizing:content;min-height:4.4em;max-height:19em;line-height:1.55}.daily-form-line,.daily-shortcuts{display:flex;align-items:center;gap:6px}.daily-shortcuts{flex-wrap:wrap}.daily-shortcuts button{font-size:.82rem;background:var(--sage);color:var(--green);padding:3px 9px}.daily-form-line{margin:9px 0 5px;font-weight:600}.daily-form-line input{width:min(12rem,65%);padding:4px 8px;font-weight:400;min-width:0}.daily-form-line .suffix{white-space:nowrap}.daily-notes .add-point{margin:4px 0;padding:4px 1px}.daily-state{color:var(--muted);font-size:.82rem}.daily-highlight+.daily-highlight{border-top:1px dashed var(--line);margin-top:10px}.daily-notes .point-remove{margin-left:auto;padding:2px 6px;color:var(--muted);font-size:.8rem}.daily-notes .point-remove:hover{background:var(--sage)}@media(max-width:800px){.daily-notes.daily-feedback{padding:14px}}
+.daily-notes{padding:17px 20px 10px}.daily-notes.daily-feedback{padding-bottom:18px}.daily-feedback textarea{margin-top:10px}.daily-notes textarea{field-sizing:content;min-height:4.4em;max-height:19em;line-height:1.55}.daily-form-line,.daily-shortcuts{display:flex;align-items:center;gap:6px}.daily-shortcuts{flex-wrap:wrap}.daily-shortcuts button{font-size:.82rem;background:var(--sage);color:var(--green);padding:3px 9px}.daily-form-line{margin:9px 0 5px;font-weight:700}.daily-form-line input{width:min(12rem,65%);padding:4px 8px;font-weight:700;min-width:0}.daily-form-line .suffix{white-space:nowrap}.daily-notes .add-point{margin:4px 0;padding:4px 1px}.daily-state{color:var(--muted);font-size:.82rem}.daily-highlight+.daily-highlight{border-top:1px dashed var(--line);margin-top:10px}.daily-notes .point-remove{margin-left:auto;padding:2px 6px;color:var(--muted);font-size:.8rem}.daily-notes .point-remove:hover{background:var(--sage)}@media(max-width:800px){.daily-notes.daily-feedback{padding:14px}}
 .journal-date{flex-wrap:wrap}.export-dialog{width:min(650px,calc(100% - 24px));max-height:90vh;max-height:90dvh}.export-dialog[open]{display:flex;flex-direction:column}.export-dialog .dialog-head{gap:12px;flex-shrink:0}.export-dialog .dialog-head h2{font-size:1.12rem}.export-dialog .download{display:inline-flex;align-items:center;text-decoration:none;border-radius:7px}.export-dialog .download:focus-visible{outline:3px solid #ad7e2e;outline-offset:2px}.export-body{min-height:0;overflow:auto;padding:12px;background:var(--sage)}.export-body img{display:block;width:100%;height:auto;box-shadow:0 2px 8px #2947301a}.export-draft{padding:5px 20px;font-size:.86rem;color:var(--muted)}@media(max-width:650px){.export-dialog .dialog-head{padding:12px}.export-body{padding:6px}}
 .cloud-link{background:transparent;color:inherit;border:1px solid #91a494;border-radius:7px;padding:7px 12px;cursor:pointer;margin-left:auto;font:inherit;font-size:.89rem;white-space:nowrap}.cloud-link:hover,.cloud-link:focus-visible{background:#ffffff16}.cloud-message{font-size:.92rem;line-height:1.6}.cloud-conflict{border-top:1px solid var(--line);padding:12px 0}.cloud-conflict pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:10em;overflow:auto}.cloud-conflict button{margin:0 6px 6px 0}#cloudDialog{max-height:88vh;overflow:auto}#cloudPairForm p{margin:4px 0 14px}#deploymentFix{margin:0 0 15px}#openDeployment,#activeDeployment{color:var(--green);text-decoration:underline}#cloudDialog details{margin-top:18px}#cloudDialog details .field{margin-top:12px}#storage:empty{display:none}@media(max-width:650px){.bar-in{flex-wrap:wrap;height:auto;gap:5px 12px;padding-block:7px}.bar-in nav{order:3;flex-basis:100%;justify-content:space-between}.cloud-link{font-size:.85rem}}
 
@@ -60,7 +60,7 @@ dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:
 .cause-option,.cause-tag{font-size:.86rem;line-height:1.55;padding:5px 10px;border-radius:8px;color:var(--green);overflow-wrap:anywhere;text-align:left}
 .cause-option{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);min-height:36px;max-width:100%}
 .cause-option:before{content:"";display:grid;place-items:center;flex:none;width:14px;height:14px;line-height:1;font-size:12px;border:1px solid #a8b9a9;border-radius:4px}
-.cause-option:hover,.cause-tag{background:var(--sage)}.cause-option[aria-pressed=true]{border-color:#709172;background:#edf4e7;font-weight:650}
+.cause-option:hover,.cause-tag{background:var(--sage)}.cause-option[aria-pressed=true]{border-color:#709172;background:#edf4e7;font-weight:700}
 .cause-option[aria-pressed=true]:before{content:"✓";background:var(--green);border-color:var(--green);color:white}
 .cause-new{font-size:.86rem;color:var(--green);border:1px dashed #99af99;padding:5px 10px}
 .cause-form{display:flex;gap:7px;align-items:center;margin-top:9px}.cause-form input{min-width:0;max-width:330px;padding:7px 10px;font-size:.92rem}.cause-form button{flex:none}
@@ -68,8 +68,28 @@ dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:
 .cause-totals{margin:5px 0 10px}.cause-list summary{cursor:pointer;padding:9px 0;color:var(--green);font-size:.94rem;overflow-wrap:anywhere}
 .cause-list details+details{border-top:1px solid var(--line)}.cause-meter{display:inline-grid;grid-template-columns:minmax(175px,1fr) 2fr 4em;align-items:center;width:calc(100% - 23px);gap:12px;vertical-align:middle}
 .cause-meter b{text-align:right;font-variant-numeric:tabular-nums}.cause-meter i{display:block;height:7px;border-radius:6px;background:#ebeee6}.cause-meter i i{background:#72906c}
-.cause-list .review-row{padding-left:10px}.cause-list .review-row button{font-weight:400}.cause-tags{align-items:center}.cause-tags .context-label{margin:0}
+.cause-list .review-row{padding-left:10px}.cause-list .review-row button{font-weight:700}.cause-tags{align-items:center}.cause-tags .context-label{margin:0}
 @media(max-width:600px){.cause-meter{grid-template-columns:minmax(0,1fr) 4em;gap:5px}.cause-meter i{grid-row:2;grid-column:1/-1}.cause-meter i i{height:5px}.cause-option{min-height:39px}.cause-form{flex-wrap:wrap}.cause-form input{flex:1 1 130px}}
+.export-actions{display:flex;gap:8px;flex-wrap:wrap}.export-actions button{white-space:nowrap}@media(max-width:650px){.export-actions{gap:6px}.journal-date #exportAll{font-size:.82rem;padding:7px}}
+ 
+input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;font-family:var(--sans)}
+#manageMood{display:block;margin:8px auto 0;padding:5px 9px;font-size:.83rem}
+.mood-picker .between{flex-wrap:wrap}.mood-picker h3{overflow-wrap:anywhere;min-width:0;flex:1}
+#moodChoices.long-labels{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mood-choice{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.mood-choice span,.day-mood,.symbol-key{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",var(--sans)}
+#moodDialog .small{margin:8px 0 12px}
+.mood-edit{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;margin:7px 0;align-items:center}
+.mood-edit input{padding:7px 9px;font-size:1rem;min-width:0}
+.mood-edit .icon-field{text-align:center;font-size:1.2rem;padding:4px 2px}
+
+.mood-symbols{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:13px;background:var(--sage);padding:7px;border-radius:9px}
+.symbol-key{font-size:1.32rem;padding:3px;line-height:1.4;min-width:34px}
+.symbol-key:hover,.mood-edit.active .icon-field{background:white;box-shadow:0 0 0 2px var(--green)}
+#moodDialog .actions{flex-wrap:wrap;gap:7px}
+#moodDialog .dialog-head{position:sticky;top:0;background:var(--paper);z-index:1}
+#moodDialog .dialog-body{padding-inline:16px}
+#moodDialog .mood-tools{flex-wrap:wrap;gap:6px}
 </style>
 </head><body>
 <header class="bar"><div class="shell bar-in"><span class="brand"><i class="mark" aria-hidden="true"></i>工作手記</span><nav aria-label="主要導覽"><button type="button" id="journalTab" aria-current="page"><i data-icon="journal"></i><span>工作日誌</span></button><button type="button" id="reviewTab">問題回顧</button><button type="button" id="bookTab"><i data-icon="bookmark"></i><span>筆記本</span></button></nav><span class="storage" id="storage"></span><button type="button" class="cloud-link" id="openCloud" aria-label="雲端同步"><span id="cloudStatus">雲端同步</span></button></div></header>
@@ -92,11 +112,12 @@ dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:
   <section class="mood-picker" aria-labelledby="moodTitle">
     <div class="between"><h3 id="moodTitle">當日心情</h3><button id="clearMood" type="button" class="ghost" hidden>清除心情</button></div>
     <div id="moodChoices" role="group" aria-labelledby="moodTitle"></div>
+    <button class="ghost" type="button" id="manageMood">設定常用心情</button>
   </section>
   <div class="recent-days"><hr><h2>最近寫過</h2><div class="recent" id="history"></div></div>
 </aside>
 <div class="daily-page">
-<div class="section-top journal-date"><h2 id="dayHeading"></h2><button type="button" class="outline" id="exportDay"><i data-icon="download"></i><span>匯出日誌圖片</span></button></div>
+<div class="section-top journal-date"><h2 id="dayHeading"></h2><div class="export-actions"><button type="button" class="outline" id="exportDay"><i data-icon="download"></i><span>匯出日誌圖片</span></button><button type="button" class="primary" id="exportAll" title="下載此裝置所有已儲存的紀錄，不含未儲存的草稿"><i data-icon="download"></i><span>匯出全部 Excel</span></button></div></div>
 <section class="panel card daily-notes daily-feedback" aria-labelledby="leadTitle">
   <div class="between"><h3 id="leadTitle"><label for="leadFeedback">學長反饋</label></h3><span id="dailyState" class="daily-state" role="status">按日期自動儲存</span></div>
   <textarea id="leadFeedback" rows="3" placeholder="貼上學長的原話，或記下他今天給的回饋。"></textarea>
@@ -131,6 +152,17 @@ dialog{padding:0;color:var(--ink);width:min(560px,calc(100% - 28px));max-height:
 <section id="notebook" hidden><div class="hero"><div><h1>筆記本</h1><p>按分類翻找工作上記下的做法與提醒。</p></div><button class="primary" id="addNote" type="button"><i data-icon="plus"></i><span>新增筆記</span></button></div>
 <div class="layout"><aside class="panel side book-side"><div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜尋筆記" aria-label="搜尋筆記標題或內文"></div><hr><div class="side-heading"><h2>分類</h2></div><div id="categories" class="categories" aria-label="筆記分類"></div></aside><div><div class="section-top"><h2><span id="bookHeading"></span><span class="count" id="noteCount"></span></h2></div><div class="panel book-list" id="notes"></div></div></div></section>
 </main>
+<dialog id="moodDialog" aria-labelledby="moodHeading">
+<div class="dialog-head between"><h2 id="moodHeading">設定 6 個常用心情</h2><button class="ghost" type="button" id="closeMood">取消</button></div>
+<div class="dialog-body">
+<p class="small">點選要修改的那一列，再從下方挑圖示，或直接貼上表情符號。右欄可修改心情名稱。</p>
+<div class="mood-symbols" id="symbolKeys" role="group" aria-label="常用圖示"></div>
+<div id="moodRows"></div>
+
+<p class="small">選項保存在這個瀏覽器。修改選項不影響過去的日誌。</p>
+<p class="error" id="moodError" role="alert" hidden></p>
+<div class="between mood-tools"><button class="ghost" type="button" id="resetMood">恢復預設</button><button type="button" class="primary" id="saveMood">儲存心情選項</button></div>
+</div></dialog>
 <dialog id="cloudDialog" aria-labelledby="cloudTitle">
 <div class="dialog-head between"><h2 id="cloudTitle">雲端同步</h2><button class="icon-btn" id="closeCloud" type="button" aria-label="關閉雲端同步"><i data-icon="x"></i></button></div>
 <div class="dialog-body">
@@ -733,27 +765,69 @@ const moods=[
   {icon:'😩',label:'疲累'}, {icon:'😞',label:'低落'}, {icon:'😠',label:'生氣'}
 ];
 function moodFor(record){
-  return moods.find(mood=>mood.icon===record?.mood);
+  if(!record?.mood)return;
+  if(record.moodLabel)return {icon:record.mood,label:record.moodLabel};
+  return moods.find(m=>m.icon===record.mood)||{icon:record.mood,label:record.mood};
 }
-function selectMood(icon){
-  if(icon===state.dailyNotes?.[day]?.mood)return;
+function selectMood(choice){
   month=dateAt(day);
   updateDaily(day,record=>{
-    if(icon)record.mood=icon;
-    else delete record.mood;
+    if(choice){record.mood=choice.icon;record.moodLabel=choice.label;}
+    else{delete record.mood;delete record.moodLabel;}
   });
   renderMoodPicker();
 }
-for(const {icon,label} of moods){
-  const button=action('',()=>selectMood(icon),'mood-choice');
-  button.dataset.mood=icon;
-  button.setAttribute('aria-label',label);
-  const face=element('span','',icon);
-  face.setAttribute('aria-hidden','true');
-  button.append(face,label);
-  $('moodChoices').append(button);
+$('clearMood').onclick=()=>selectMood(null);
+function moodOptions(data){
+  return Array.isArray(data.moodOptions)&&data.moodOptions.length===6?data.moodOptions:moods;
 }
-$('clearMood').onclick=()=>selectMood('');
+const moodRows=$('moodRows'),moodDialog=$('moodDialog');
+let activeMoodRow;
+function activateMood(row){
+  activeMoodRow?.classList.remove('active');activeMoodRow=row;row?.classList.add('active');
+}
+function addMoodRow({icon='',label=''}={}){
+  const row=element('div','mood-edit'),face=element('input','icon-field'),name=element('input');
+  face.value=icon;face.placeholder='🙂';face.setAttribute('aria-label','心情圖示');
+  name.value=label;name.placeholder='例如：腦袋打結';name.maxLength=20;name.setAttribute('aria-label','心情名稱');
+  row.onfocusin=()=>activateMood(row);face.onfocus=()=>face.select();
+  const slot=moodRows.children.length+1;
+  face.setAttribute('aria-label','第 '+slot+' 個心情圖示');name.setAttribute('aria-label','第 '+slot+' 個心情名稱');
+  row.append(face,name);moodRows.append(row);return row;
+}
+function fillMoodRows(options){
+  moodRows.replaceChildren();options.forEach(addMoodRow);activateMood(moodRows.firstElementChild);
+  $('moodError').hidden=true;
+}
+$('manageMood').onclick=()=>{fillMoodRows(moodOptions(state));moodDialog.showModal();moodDialog.scrollTop=0;};
+$('closeMood').onclick=()=>moodDialog.close();
+$('resetMood').onclick=()=>fillMoodRows(moods);
+for(const icon of '😄 😌 😰 😩 😞 😠 🥳 🥰 🤩 😎 😐 🥹 😭 😤 😶‍🌫️ 🫠 🙃 😵‍💫 😴 🤯 😮‍💨 😑 🫡 💪 🌞 🌧️ 🌈 🔥 ❤️ 🍀'.split(' ')){
+  const key=action(icon,()=>{
+    if(!activeMoodRow)return;
+    activeMoodRow.children[0].value=icon;activeMoodRow.children[1].focus();
+  },'symbol-key');
+  $('symbolKeys').append(key);
+}
+const moodSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
+function singleSymbol(text){
+  if(!text||text.length>48||/\s/u.test(text))return false;
+  if(moodSegmenter)return [...moodSegmenter.segment(text)].length===1;
+  return /^(?:\p{Regional_Indicator}{2}|.(?:[\uFE0F\u20E3]|\p{Emoji_Modifier})*(?:\u200D.(?:\uFE0F|\p{Emoji_Modifier})*)*)$/u.test(text);
+}
+$('saveMood').onclick=()=>{
+  const choices=[];
+  for(const row of moodRows.children){
+    const [face,name]=row.children,icon=face.value.trim(),label=name.value.trim();
+    const fail=(target,message)=>{target.focus();$('moodError').textContent=message;$('moodError').hidden=false;$('moodError').scrollIntoView({block:'nearest'});};
+    if(!singleSymbol(icon))return fail(face,'每個心情請填一個圖示，或從上方選一個。');
+    if(!label)return fail(name,'請填寫心情名稱。');
+    if(choices.some(c=>c.icon===icon&&c.label===label))return fail(name,'這組圖示和名稱已經有了，請換一個圖示或名稱。');
+    choices.push({icon,label});
+  }
+  if(choices.length!==6)return;
+  change(data=>{data.moodOptions=choices;});moodDialog.close();renderMoodPicker();status('已更新心情選項，點選圖示即可記錄。');
+};
 $('toggleCalendar').onclick=()=>{
   const collapsed=$('monthView').classList.toggle('mobile-collapsed');
   $('toggleCalendar').setAttribute('aria-expanded',String(!collapsed));
@@ -763,8 +837,14 @@ function renderMoodPicker(){
   const selected=moodFor(state.dailyNotes?.[day]);
   $('moodTitle').textContent=prettyDay(day,{month:'numeric',day:'numeric'})+' 心情'+(selected?' · '+selected.label:'');
   $('clearMood').hidden=!selected;
-  for(const button of $('moodChoices').children){
-    button.setAttribute('aria-pressed',String(button.dataset.mood===selected?.icon));
+  const list=$('moodChoices'),options=moodOptions(state);
+  list.replaceChildren();list.classList.toggle('long-labels',options.some(m=>Array.from(m.label).length>2));
+  for(const choice of options){
+    const btn=action('',()=>selectMood(choice),'mood-choice'),icon=element('span','',choice.icon);
+    icon.setAttribute('aria-hidden','true');btn.append(icon,choice.label);
+    btn.setAttribute('aria-label',choice.label);btn.title=choice.icon+' '+choice.label;
+    btn.setAttribute('aria-pressed',String(choice.icon===selected?.icon&&choice.label===selected?.label));
+    list.append(btn);
   }
 }
 function dailyLabel(record){
@@ -773,7 +853,7 @@ function dailyLabel(record){
   return points?'本日最…':feedback?'學長反饋':moodFor(record)?.label||'';
 }
 function updateDaily(key,update){
-  const before=dailyLabel(state.dailyNotes?.[key]),previousMood=state.dailyNotes?.[key]?.mood;
+  const before=dailyLabel(state.dailyNotes?.[key]),previousMood=state.dailyNotes?.[key]?.mood,previousLabel=state.dailyNotes?.[key]?.moodLabel;
   change(data=>{
     data.dailyNotes??={};
     const record=data.dailyNotes[key]??{highlights:[],feedback:''};
@@ -781,7 +861,7 @@ function updateDaily(key,update){
     if(dailyLabel(record))data.dailyNotes[key]=record;
     else delete data.dailyNotes[key];
   });
-  if(before!==dailyLabel(state.dailyNotes[key])||previousMood!==state.dailyNotes[key]?.mood)renderCalendar();
+  if(before!==dailyLabel(state.dailyNotes[key])||previousMood!==state.dailyNotes[key]?.mood||previousLabel!==state.dailyNotes[key]?.moodLabel)renderCalendar();
   $('dailyState').textContent=inMemory?'已暫存於本頁':'已自動儲存';
 }
 function pointSuffix(label){
@@ -1080,7 +1160,6 @@ function collectDaySummary(data,key,draft){
 }
 
 const imageSans='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-const imageSerif='"Noto Serif TC","Songti TC","PMingLiU",serif';
 const glyphs=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
 function wrapImageText(ctx,text,width){
   const lines=[];
@@ -1111,7 +1190,7 @@ function wrapImageText(ctx,text,width){
 
 async function renderDayPng(summary){
   const width=720,margin=38,cardWidth=width-2*margin,padding=24,inner=cardWidth-2*padding;
-  const titleFont='700 25px '+imageSerif,labelFont='700 17px '+imageSans,bodyFont='400 22px '+imageSans;
+  const titleFont='700 25px '+imageSans,labelFont='700 17px '+imageSans,bodyFont='700 22px '+imageSans;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)throw Error('canvas unavailable');
   let y=165;
@@ -1143,11 +1222,11 @@ async function renderDayPng(summary){
     ctx.textBaseline='top';ctx.textAlign='left';
     ctx.fillStyle='#385e46';ctx.fillRect(margin,34,17,22);
     ctx.fillStyle='#d6be79';ctx.fillRect(margin+3,34,2,22);
-    ctx.font='600 17px '+imageSans;ctx.fillStyle='#375540';ctx.fillText('工作手記',margin+26,34);
-    ctx.textAlign='right';ctx.fillStyle='#506655';ctx.font='500 18px '+imageSans;
+    ctx.font='700 17px '+imageSans;ctx.fillStyle='#375540';ctx.fillText('工作手記',margin+26,34);
+    ctx.textAlign='right';ctx.fillStyle='#506655';ctx.font='700 18px '+imageSans;
     const moodText=summary.mood?summary.mood.icon+' '+summary.mood.label+'    ':'';
-    ctx.fillText(moodText+summary.key.replace(/-/g,'.')+'  '+prettyDay(summary.key,{weekday:'long'}),width-margin,35);
-    ctx.textAlign='left';ctx.font='700 50px '+imageSerif;ctx.fillStyle='#203e30';ctx.fillText('本日總結',margin,75);
+    ctx.fillText(moodText+summary.key.replace(/-/g,'.')+'  '+prettyDay(summary.key,{weekday:'long'}),width-margin,35,width-2*margin-130);
+    ctx.textAlign='left';ctx.font='700 50px '+imageSans;ctx.fillStyle='#203e30';ctx.fillText('本日總結',margin,75);
     ctx.fillStyle='#c9d2c4';ctx.fillRect(margin,143,cardWidth,1.5);
     ctx.fillStyle='#bc9a51';ctx.fillRect(margin,141,52,4);
     for(const card of layouts){
@@ -1234,7 +1313,7 @@ function validateIncoming(key,v){
   if(valid)switch(type){
     case 'event':valid=v.id===id&&date(v.day)&&['body','raw','thought','title','nextStep','angle'].every(txt)&&lines('causes');break;
     case 'note':valid=v.id===id&&typeof v.title==='string'&&['content','source'].every(txt)&&lines('steps');break;
-    case 'day':valid=date(id)&&txt('mood')&&txt('feedback')&&Array.isArray(v.highlights)&&v.highlights.every(p=>p&&typeof p.id==='string'&&typeof p.label==='string'&&typeof p.text==='string');break;
+    case 'day':valid=date(id)&&txt('mood')&&txt('moodLabel')&&txt('feedback')&&Array.isArray(v.highlights)&&v.highlights.every(p=>p&&typeof p.id==='string'&&typeof p.label==='string'&&typeof p.text==='string');break;
     case 'reflection':valid=date(id)&&txt('text')&&txt('prompt');break;
     case 'rule':valid=v.key===id&&typeof v.name==='string'&&Array.isArray(v.aliases)&&lines('aliases')&&txt('standard');break;
     default:valid=false;
@@ -1485,6 +1564,123 @@ for(const id of ['cancelEntry','journalTab','reviewTab','bookTab','today','dayPi
 window.addEventListener('online',()=>scheduleSheet(0));
 window.addEventListener('focus',()=>scheduleSheet(700));
 window.addEventListener('storage',e=>{if(e.key===cloudConfigKey)loadPairing();});
+// Offline XLSX export. Only journal fields are selected, never sync credentials or metadata.
+function journalSheets(data){
+  const sheets=[];
+  function sheet(name,headers,widths){
+    const rows=[];sheets.push({name,headers,widths,rows});return rows;
+  }
+  const days=sheet('每日總覽',['日期','星期','心情','學長反饋','大事記件數','本日最…','反思題目','當日反思'],[16,10,26,54,15,46,30,50]);
+  const log=sheet('大事記',['日期','當日順序','發生的事','思考角度','我的想法','原因分析','下次想試的做法','相關筆記','改進處','原標題','原始紀錄'],[16,12,52,20,52,36,42,30,36,32,50]);
+  const causes=sheet('原因統計',['原因','事件件數','最近一次'],[46,16,18]);
+  const reviews=sheet('問題回顧',['日期','當日順序','回顧項目','核對結果','判斷說明','原文依據','核對標準'],[16,12,26,16,44,44,44]);
+  const notes=sheet('筆記與SOP',['分類','標題','內容','原始文字'],[18,40,74,52]);
+  const standards=sheet('回顧項目',['項目','核對標準','自訂關鍵字','來源'],[30,62,42,14]);
+  const titles=new Map(),custom=data.customReviewRules||[],rules=allReviewRules(custom);
+  for(const n of data.sops){
+    titles.set(n.id,n.title);
+    const content=noteBody(n);
+    notes.push([kinds[ownKind(n)],n.title,content,n.source!==content?n.source:'']);
+  }
+  for(const rule of rules)standards.push([rule.name,rule.standard,custom.find(r=>r.key===rule.key)?.aliases?.join('、'),rule.custom?'自訂':'內建']);
+  const grouped=new Map(),daily=data.dailyNotes||{},reflections=data.reflections||{};
+  for(const e of [...data.events].reverse()){
+    if(!grouped.has(e.day))grouped.set(e.day,[]);
+    grouped.get(e.day).push(e);
+  }
+  const keys=new Set([...grouped.keys(),...Object.keys(daily),...Object.keys(reflections)]);
+  for(const key of [...keys].sort()){
+    const d=daily[key]||{},r=reflections[key]||{},items=grouped.get(key)||[],m=moodFor(d);
+    const points=(d.highlights||[]).map(p=>(p.label?'本日最'+p.label+(p.text?'：':''):'')+(p.text||'')).filter(Boolean).join('\n');
+    if(!items.length&&!d.mood&&!points&&!d.feedback&&!r.prompt&&!r.text)continue;
+    const date=new Date(key+'T00:00:00Z');
+    days.push([date,'星期'+'日一二三四五六'[date.getUTCDay()],m?m.icon+' '+m.label:d.mood,d.feedback,items.length,points,r.prompt,r.text]);
+    items.forEach((e,i)=>{
+      log.push([date,i+1,e.body||e.raw,e.angle,e.thought,causesOf(e).join('、'),e.nextStep,titles.get(e.sopId),e.gap,e.title,e.raw!==e.body?e.raw:'']);
+      for(const hit of checkJournal(e,rules))reviews.push([date,i+1,hit.rule.name,resultLabels[hit.status],hit.why,hit.evidence,hit.rule.standard]);
+    });
+  }
+  for(const g of causeStats(data.events,'').groups){
+    const last=g.items.reduce((latest,e)=>e.day>latest?e.day:latest,'');
+    causes.push([g.name,g.items.length,new Date(last+'T00:00:00Z')]);
+  }
+  return sheets;
+}
+// ZIP store mode works directly from a local file, without a CDN or server.
+function workbookZip(files){
+  const utf8=new TextEncoder(),parts=[],directory=[];
+  const table=Uint32Array.from({length:256},(_,i)=>{
+    for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);
+    return i>>>0;
+  });
+  let offset=0,size=0;
+  for(const [path,xml] of Object.entries(files)){
+    const name=utf8.encode(path),body=utf8.encode(xml);
+    let crc=0xffffffff;
+    for(const b of body)crc=table[(crc^b)&255]^(crc>>>8);
+    const local=new Uint8Array(30),h=new DataView(local.buffer);
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);
+    h.setUint32(14,~crc,true);h.setUint32(18,body.length,true);h.setUint32(22,body.length,true);h.setUint16(26,name.length,true);
+    const central=new Uint8Array(46),c=new DataView(central.buffer);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);central.set(local.subarray(4),6);c.setUint32(42,offset,true);
+    parts.push(local,name,body);directory.push(central,name);
+    offset+=30+name.length+body.length;size+=46+name.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,directory.length/2,true);e.setUint16(10,directory.length/2,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);
+  return new Blob([...parts,...directory,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function buildWorkbook(data){
+  const sheets=journalSheets(data),files={};
+  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const xml=s=>String(s??'').replace(/_x[0-9a-f]{4}_/gi,t=>'_x005F_'+t.slice(1)).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'�').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\r/g,'&#13;');
+  const relationships=items=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([kind,target],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+kind+'" Target="'+target+'"/>').join('')+'</Relationships>';
+  const paths=sheets.map((_,i)=>'worksheets/sheet'+(i+1)+'.xml');
+  files['_rels/.rels']=relationships([['officeDocument','xl/workbook.xml']]);
+  files['xl/_rels/workbook.xml.rels']=relationships([...paths.map(p=>['worksheet',p]),['styles','styles.xml']]);
+  const types=[['workbook.xml','sheet.main'],['styles.xml','styles'],...paths.map(p=>[p,'worksheet'])];
+  files['[Content_Types].xml']='<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+types.map(([p,t])=>'<Override PartName="/xl/'+p+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+t+'+xml"/>').join('')+'</Types>';
+  files['xl/workbook.xml']='<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
+  const formats=[[0,0,0],[1,2,0],[0,0,164],[0,3,0],[0,3,164]];
+  files['xl/styles.xml']='<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/></numFmts><fonts count="2"><font><b/><sz val="11"/><color rgb="FF243E32"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft JhengHei"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2C5140"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0F5EE"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5">'+formats.map(([font,fill,num])=>'<xf numFmtId="'+num+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyAlignment="1" applyNumberFormat="1" applyFill="1" applyFont="1"><alignment vertical="center" wrapText="1"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const col=i=>String.fromCharCode(65+i);
+  sheets.forEach(({headers,widths,rows},i)=>{
+    const out=[];
+    function addRow(values,head=false){
+      const index=out.length+1,alt=index%2===1;
+      let lines=1;
+      const cells=values.map((v,j)=>{
+        const date=v instanceof Date&&Number.isFinite(+v);
+        const style=head?1:date?(alt?4:2):(alt?3:0);
+        const tag='<c r="'+col(j)+index+'" s="'+style+'"';
+        if(date||typeof v==='number')return tag+'><v>'+(date?Math.round(+v/86400000)+25569:v)+'</v></c>';
+        const text=String(v??'');
+        lines=Math.max(lines,text.split('\n').reduce((sum,line)=>sum+Math.max(1,Math.ceil(line.replace(/[^\x00-\x7f]/g,'xx').length/(widths[j]-2))),0));
+        return tag+' t="inlineStr"><is><t xml:space="preserve">'+xml(text)+'</t></is></c>';
+      });
+      out.push('<row r="'+index+'" ht="'+(head?29:Math.min(405,lines*18+10))+'" customHeight="1">'+cells.join('')+'</row>');
+    }
+    addRow(headers,true);
+    for(const row of rows){
+      // Keep unusually long notes intact across continuation rows.
+      const chunks=row.map(v=>typeof v==='string'&&v.length>32000?v.match(/[\s\S]{1,16000}/gu):[v]);
+      for(let k=0;k<Math.max(...chunks.map(c=>c.length));k++)addRow(chunks.map((c,j)=>c[k]??(k&&j===0?'（續）':'')));
+    }
+    const ref='A1:'+col(headers.length-1)+out.length;
+    files['xl/'+paths[i]]='<worksheet xmlns="'+ns+'"><dimension ref="'+ref+'"/><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+out.join('')+'</sheetData><autoFilter ref="'+ref+'"/></worksheet>';
+  });
+  return workbookZip(files);
+}
+$('exportAll').onclick=()=>{
+  try{
+    const data=inMemory?state:readState();
+    const url=URL.createObjectURL(buildWorkbook(data)),link=document.createElement('a');
+    link.href=url;link.download='工作手記_全部紀錄_'+dateKey(new Date())+'.xlsx';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    notify('已匯出本機已儲存的 '+data.events.length+' 件大事記與全部每日紀錄、筆記及回顧。');
+  }catch{notify('Excel 匯出失敗。請先從「雲端同步」下載備份，再重新整理。');}
+};
+
 $('saveBackup').onclick=()=>{
   const data={...state};delete data._sheetSync;
   const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -1502,6 +1698,7 @@ $('readBackup').onchange=async e=>{
       const records=dayRecords(fresh);
       for(const [key,item] of incoming){if(!records.has(key)){records.set(key,item);added++;}else if(!sameRecord(records.get(key),item))skipped++;}
       setDayRecords(fresh,records);
+      if(!fresh.moodOptions&&Array.isArray(data.moodOptions)&&data.moodOptions.length===6&&data.moodOptions.every(m=>m&&typeof m.icon==='string'&&singleSymbol(m.icon)&&typeof m.label==='string'&&m.label.trim()&&m.label.length<=20))fresh.moodOptions=data.moodOptions;
     });
     refreshCloudView();$('backupMessage').textContent='已匯入 '+added+' 筆。'+(skipped?'另有 '+skipped+' 筆識別碼相同但內容不同，保留原有版本。':'');
   }catch(error){$('backupMessage').textContent=error.message;}
