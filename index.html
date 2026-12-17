@@ -85,7 +85,7 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 
 .mood-symbols{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:13px;background:var(--sage);padding:7px;border-radius:9px}
 .symbol-key{font-size:1.32rem;padding:3px;line-height:1.4;min-width:34px}
-.symbol-key:hover,.mood-edit.active .icon-field{background:white;box-shadow:0 0 0 2px var(--green)}
+.mood-edit.active input{border-color:var(--green);background:#f2f7ec}.symbol-key:hover,.mood-edit.active .icon-field{background:white;box-shadow:0 0 0 2px var(--green)}
 #moodDialog .actions{flex-wrap:wrap;gap:7px}
 #moodDialog .dialog-head{position:sticky;top:0;background:var(--paper);z-index:1}
 #moodDialog .dialog-body{padding-inline:16px}
@@ -156,7 +156,7 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 <div class="dialog-head between"><h2 id="moodHeading">設定 6 個常用心情</h2><button class="ghost" type="button" id="closeMood">取消</button></div>
 <div class="dialog-body">
 <p class="small">點選要修改的那一列，再從下方挑圖示，或直接貼上表情符號。右欄可修改心情名稱。</p>
-<div class="mood-symbols" id="symbolKeys" role="group" aria-label="常用圖示"></div>
+<div id="moodTarget" aria-live="polite" style="font-size:.9rem;margin-bottom:5px;color:var(--green)"></div><div class="mood-symbols" id="symbolKeys" role="group" aria-label="常用圖示"></div>
 <div id="moodRows"></div>
 
 <p class="small">選項保存在這個瀏覽器。修改選項不影響過去的日誌。</p>
@@ -784,13 +784,17 @@ function moodOptions(data){
 const moodRows=$('moodRows'),moodDialog=$('moodDialog');
 let activeMoodRow;
 function activateMood(row){
+  $('moodTarget').textContent='正在設定第 '+(Array.from(moodRows.children).indexOf(row)+1)+' 個心情';
   activeMoodRow?.classList.remove('active');activeMoodRow=row;row?.classList.add('active');
 }
 function addMoodRow({icon='',label=''}={}){
   const row=element('div','mood-edit'),face=element('input','icon-field'),name=element('input');
   face.value=icon;face.placeholder='🙂';face.setAttribute('aria-label','心情圖示');
   name.value=label;name.placeholder='例如：腦袋打結';name.maxLength=20;name.setAttribute('aria-label','心情名稱');
-  row.onfocusin=()=>activateMood(row);face.onfocus=()=>face.select();
+  for(const event of ['pointerdown','focusin','click']){
+    row.addEventListener(event,()=>activateMood(row));
+  }
+  face.onfocus=()=>face.select();
   const slot=moodRows.children.length+1;
   face.setAttribute('aria-label','第 '+slot+' 個心情圖示');name.setAttribute('aria-label','第 '+slot+' 個心情名稱');
   row.append(face,name);moodRows.append(row);return row;
@@ -805,7 +809,8 @@ $('resetMood').onclick=()=>fillMoodRows(moods);
 for(const icon of '😄 😌 😰 😩 😞 😠 🥳 🥰 🤩 😎 😐 🥹 😭 😤 😶‍🌫️ 🫠 🙃 😵‍💫 😴 🤯 😮‍💨 😑 🫡 💪 🌞 🌧️ 🌈 🔥 ❤️ 🍀'.split(' ')){
   const key=action(icon,()=>{
     if(!activeMoodRow)return;
-    activeMoodRow.children[0].value=icon;activeMoodRow.children[1].focus();
+    activeMoodRow.children[0].value=icon;
+    $('moodError').hidden=true;
   },'symbol-key');
   $('symbolKeys').append(key);
 }
