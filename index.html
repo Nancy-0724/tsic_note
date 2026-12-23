@@ -90,6 +90,38 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 #moodDialog .dialog-head{position:sticky;top:0;background:var(--paper);z-index:1}
 #moodDialog .dialog-body{padding-inline:16px}
 #moodDialog .mood-tools{flex-wrap:wrap;gap:6px}
+/* Journal paper */
+.daily-page{background:var(--paper);padding:24px clamp(18px,3vw,36px) 28px;border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 12px #29463008;min-width:0}
+.daily-page .panel{border:0;background:transparent;padding:0;box-shadow:none;border-radius:0}
+.daily-page .journal-date{padding-bottom:18px;border-bottom:2px solid #48694f;margin-bottom:20px}
+.daily-page .daily-events,.daily-page .daily-best{border-top:1px solid #d3dbcb;padding-top:19px;margin-top:20px}
+.daily-page .daily-best{margin-bottom:0}
+.daily-page textarea{display:block;field-sizing:content;font-size:1rem;line-height:2rem;border:0;border-radius:0;padding:0 2px;min-height:2rem;max-height:32rem;resize:vertical;background:repeating-linear-gradient(transparent 0,transparent calc(2rem - 1px),#dfe5d9 calc(2rem - 1px),#dfe5d9 2rem);scroll-margin:80px}
+.daily-page textarea:focus{outline:0;box-shadow:inset 0 -2px #75956e}
+.daily-page textarea::placeholder{color:#758175;font-size:.91rem}
+.daily-page #experience,.daily-page #leadFeedback{min-height:4rem}
+.daily-page .composer .topline{margin:6px 0 9px}.daily-page .composer .topline h3{font-size:.9rem;color:var(--muted)}
+.daily-page .field,.daily-page .context-label,.reflection-line>span{font-size:.93rem;color:#456148}
+.reflection-line{display:block;margin:15px 0 0;min-width:0}
+.reflection-line>span{display:block;margin-bottom:3px}
+.reflection-line p,.daily-page .context{font-size:1rem;line-height:1.85;overflow-wrap:anywhere}
+.daily-page .entry{margin:16px 0 18px;padding-bottom:14px;border-bottom:1px dashed #becdb8}
+.daily-page .entry .footer{flex-wrap:wrap;gap:6px}
+.daily-page .cause-box{margin:20px 0 16px}
+.daily-page .cause-options{gap:3px 14px}
+.daily-page .cause-option{border:0;background:transparent;padding:3px 1px;min-height:31px;color:var(--muted);border-radius:3px}
+.daily-page .cause-option[aria-pressed=true]{color:var(--green)}
+.daily-page .cause-option:hover{background:var(--sage)}
+.daily-page .cause-new{border:0;padding:3px 1px}
+.daily-page .cause-tag{padding:2px 7px;border-radius:4px}
+.daily-page .delete-entry{color:#914836}
+#deleteText{margin:15px 0;overflow-wrap:anywhere;max-height:32vh;overflow:auto}
+#confirmDelete{background:#934331}
+#deleteDialog .actions{display:flex;justify-content:flex-end;gap:10px}
+.daily-page #checkFold{margin-top:12px}
+.daily-page #checkFold summary,.daily-page .extra summary{font-size:.86rem}
+@media(max-width:650px){.daily-page{padding:16px 14px}.daily-page .journal-date{gap:12px}.daily-page .cause-option{min-height:38px}.daily-page .cause-options{gap:2px 10px}}
+ .planBar{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:.85rem;color:#46634f;margin:13px 0 6px}.planBar small{color:#657264}.planBar button{margin-left:auto}.planBlock{padding:10px 0;border-top:1px solid var(--line)}.planBlock strong{display:block;font-size:.94rem;color:#3e684e;margin-bottom:4px}.planItem{display:flex;align-items:flex-start;gap:10px;padding:4px 0;line-height:1.6;overflow-wrap:anywhere}label.planItem{cursor:pointer}.planItem input{width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:#426b50}.planItem input:checked+span{color:#677567;text-decoration:line-through}#planPreview{max-height:27vh;overflow:auto;font-size:.9rem;margin-bottom:14px}#planPreview .planBar{position:sticky;top:0;background:#fffefa;padding:5px 0}
 </style>
 </head><body>
 <header class="bar"><div class="shell bar-in"><span class="brand"><i class="mark" aria-hidden="true"></i>工作手記</span><nav aria-label="主要導覽"><button type="button" id="journalTab" aria-current="page"><i data-icon="journal"></i><span>工作日誌</span></button><button type="button" id="reviewTab">問題回顧</button><button type="button" id="bookTab"><i data-icon="bookmark"></i><span>筆記本</span></button></nav><span class="storage" id="storage"></span><button type="button" class="cloud-link" id="openCloud" aria-label="雲端同步"><span id="cloudStatus">雲端同步</span></button></div></header>
@@ -128,15 +160,14 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 <section class="panel card composer" id="composer" aria-labelledby="formHeading" hidden>
 <div class="between topline"><h3 id="formHeading">寫一則日誌</h3><button class="ghost" id="cancelEntry" type="button">收起</button></div>
 <label class="field" for="experience">發生了什麼？<textarea id="experience" rows="2" placeholder="寫一句經過，或直接貼上工作對話。"></textarea></label>
-<details class="source input-help"><summary>哪些內容可以自動核對？</summary><p>可直接貼經過。會議提醒比對開會與提醒時間，出貨比對出貨日與確認日。兩個時刻若只寫時間，會使用這則日誌的日期。</p><p>例如「15:00 開會，14:30 才發提醒」或「12/18 出貨，12/10 確認出貨進度」。群組同步與回報建議則比對經過中明寫的行為，例如「我忘了在群組同步」。</p></details>
-<div id="draftChecks" class="auto-check" hidden></div>
-<div class="think"><label class="field" for="thought">這件事讓我想到什麼？</label><div class="prompts" id="prompts" aria-label="選一個角度開始寫"></div><p class="prompt-q" id="promptQuestion" hidden></p><textarea id="thought" rows="3" placeholder="當時我以為……，後來我注意到……"></textarea></div>
+<div id="reflections"></div>
 <section class="cause-box" aria-labelledby="causeHeading">
 <div class="cause-head"><strong id="causeHeading">原因分析</strong><span class="small" id="causeCount" aria-live="polite">選填，可複選</span></div>
 <div class="cause-options" id="causeOptions" role="group" aria-labelledby="causeHeading"></div>
 <div class="cause-form" id="causeForm" hidden><input id="causeInput" type="text" maxlength="40" placeholder="例如：沒有確認對方是否收到" aria-label="自訂原因"><button type="button" class="outline" id="causeAdd">加入</button><button type="button" class="ghost" id="causeCancel">取消</button></div>
 </section>
 <details class="extra" id="optionalFields"><summary>補充下次想試的做法、相關筆記</summary><label class="field" for="nextStep">下次想試的做法<textarea id="nextStep" rows="2"></textarea></label><label class="field" for="relatedNote">相關筆記<select id="relatedNote"></select></label></details>
+<details class="source" id="checkFold" hidden><summary id="checkTitle">自動核對</summary><div id="draftChecks"></div></details>
 <p class="error" id="journalError" role="alert" hidden></p><div class="actions"><button type="button" class="primary" id="saveEntry"><i data-icon="check"></i><span>儲存日誌</span></button></div></section>
 <button type="button" class="outline" id="addEntry"><i data-icon="plus"></i><span>新增一件事</span></button>
 <details id="legacy" class="panel card legacy" hidden><summary>當天另記的反思</summary><p id="legacyPrompt" class="small"></p><p id="legacyText" class="preserve"></p></details>
@@ -152,6 +183,10 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 <section id="notebook" hidden><div class="hero"><div><h1>筆記本</h1><p>按分類翻找工作上記下的做法與提醒。</p></div><button class="primary" id="addNote" type="button"><i data-icon="plus"></i><span>新增筆記</span></button></div>
 <div class="layout"><aside class="panel side book-side"><div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜尋筆記" aria-label="搜尋筆記標題或內文"></div><hr><div class="side-heading"><h2>分類</h2></div><div id="categories" class="categories" aria-label="筆記分類"></div></aside><div><div class="section-top"><h2><span id="bookHeading"></span><span class="count" id="noteCount"></span></h2></div><div class="panel book-list" id="notes"></div></div></div></section>
 </main>
+<dialog id="deleteDialog" aria-labelledby="deleteTitle">
+<div class="dialog-head"><h2 id="deleteTitle">刪除這則大事記？</h2></div>
+<div class="dialog-body"><p id="deleteText" class="preserve"></p><p class="small">這則事件的反思和原因也會一起刪除。其他大事記、學長反饋和筆記會保留。</p>
+<div class="actions"><button class="outline" id="cancelDelete" type="button" autofocus>取消</button><button class="primary" id="confirmDelete" type="button">確認刪除</button></div></div></dialog>
 <dialog id="moodDialog" aria-labelledby="moodHeading">
 <div class="dialog-head between"><h2 id="moodHeading">設定 6 個常用心情</h2><button class="ghost" type="button" id="closeMood">取消</button></div>
 <div class="dialog-body">
@@ -184,7 +219,7 @@ input::placeholder,textarea::placeholder,option,summary::marker{font-weight:700;
 <label class="field" for="ruleStandard">下次要提醒自己什麼？<textarea id="ruleStandard" rows="2" placeholder="例如：交辦當下就約好下次確認進度的時間。"></textarea></label></details>
 <p class="error" id="ruleError" role="alert" hidden></p>
 <div class="actions"><button type="button" class="outline" id="cancelRule">取消</button><button type="button" class="primary" id="saveRule">儲存項目</button></div></div></dialog>
-<dialog id="noteDialog" aria-labelledby="noteHeading"><div class="dialog-head between"><h2 id="noteHeading">新增筆記</h2><button type="button" class="icon-btn" id="closeNote" aria-label="關閉"><i data-icon="x"></i></button></div><div class="dialog-body"><label class="field" for="noteTitle">標題（選填）<input id="noteTitle" placeholder="留白時會使用內容的第一行"></label><label class="field" for="noteContent">筆記內容<textarea id="noteContent" rows="5" placeholder="寫一句提醒，或貼上完整的 SOP。"></textarea></label><label class="field" for="noteKind">分類<select id="noteKind"></select></label><p class="error" id="noteError" role="alert" hidden></p><div class="actions"><button class="outline" id="cancelNote" type="button">取消</button><button class="primary" id="saveNote" type="button">儲存筆記</button></div></div></dialog>
+<dialog id="noteDialog" aria-labelledby="noteHeading"><div class="dialog-head between"><h2 id="noteHeading">新增筆記</h2><button type="button" class="icon-btn" id="closeNote" aria-label="關閉"><i data-icon="x"></i></button></div><div class="dialog-body"><label class="field" for="noteTitle">標題（選填）<input id="noteTitle" placeholder="留白時會使用內容的第一行"></label><label class="field" for="noteContent">筆記內容<textarea id="noteContent" rows="5" placeholder="寫一句提醒，或貼上完整的 SOP。"></textarea></label><label class="field" for="noteKind">分類<select id="noteKind"></select></label><div id="planPreview" hidden></div><p class="error" id="noteError" role="alert" hidden></p><div class="actions"><button class="outline" id="cancelNote" type="button">取消</button><button class="primary" id="saveNote" type="button">儲存筆記</button></div></div></dialog>
 <div class="notice" role="status" id="notice"></div>
 <script>
 "use strict";
@@ -324,7 +359,7 @@ const startingNotes=[
   }
 ];
 function suggestKind(text){
-  if(/(?:\bSOP\b|流程)/i.test(text.split('\n')[0]) || /(?:^|\n)\s*2[.)、]/.test(text))return 'sop';
+  if(/(?:→|->)/.test(text)||/(?:\bSOP\b|流程)/i.test(text.split('\n')[0]) || /(?:^|\n)\s*2[.)、]/.test(text))return 'sop';
   if(/^(?:🚫|⛔|避免事項[：:]|不要|禁止|切勿)/u.test(text))return 'avoid';
   if(/(?:每天|每日|每晚|每週|每月|假日|週末|星期[一二三四五六日天]|[週周][一二三四五六日天]|會議前|會前|開會前|出貨前|下班前|(?:分鐘|小時|個?禮拜|星期|[週周]|[天日])(?:之)?[前後]|\d{1,2}[:：]\d{2})/u.test(text))return 'reminder';
   if(/(?:也要|需要|要思考|應該|應先|務必|記得|優先|原則|先確認)/u.test(text))return 'principle';
@@ -367,9 +402,118 @@ function noteLines(note){
   if(comparable(lines[0])===comparable(note.title))lines.shift();
   return lines;
 }
+// Derive a working checklist from the note without rewriting the saved text.
+function sopPlan(note){
+  if(ownKind(note)!=='sop')return [];
+  const groups=[];
+  function add(title,...items){
+    if(!items.length)return;
+    let g=groups.at(-1);
+    if(!g||g.title!==title){g={title,items:[]};groups.push(g)}
+    for(const item of items)if(item&&!g.items.includes(item))g.items.push(item);
+  }
+  const glossary=[
+    [/^(?:確認)?(?:預計)?時程$/, '時程與經費','確認預計完成時間'],
+    [/^(?:確認)?(?:經費|預算)$/, '時程與經費','確認可用經費'],
+    [/^(?:確認)?樣品$/, '樣品與測試','確認有哪些樣品可供測試'],
+    [/^(?:機台測試方式|如何測試)$/, '樣品與測試','確認測試方式'],
+    [/^如何測試機台$/, '樣品與測試','確認機台要怎麼測試'],
+    [/^(?:機台)?(?:可否|是否可|能否|可)外借$/, '樣品與測試','確認機台能否外借'],
+    [/^(?:是否需要報價|是否報價|報價否|要報價嗎)$/, '報價判斷','判斷這次處理是否需要報價'],
+    [/^(?:植入自己觀點|提出自己的觀點|自己觀點)$/, '處理方案','提出自己的判斷及理由'],
+    [/^解決問題$/, '處理方案','提出具體解決方式'],
+    [/^統整資訊$/, '處理方案','彙整各方說法與待確認事項']
+  ];
+  let lines=noteLines(note);
+  if(!lines.some(s=>s.trim()))lines=[noteBody(note)];
+  else if(note.content && comparable(note.content.split('\n')[0])===comparable(note.title) && /[？?→]|->|^\s*\d+[.、)]/.test(note.title))lines.unshift(note.content.split('\n')[0]);
+  for(let raw of lines.join('\n').split(/\r?\n|→|->|[；;]/)){
+    let s=raw.trim().replace(/^(?:[0-9０-９]+[.．、)）]|[-•☐])\s*/,'').replace(/[。]+$/,'').trim();
+    if(!s)continue;
+    if(/^(?:.*(?:SOP|流程)|步驟)[：:]?$/i.test(s)&&lines.length>1&&comparable(s)===comparable(note.title))continue;
+    const norm=s.normalize('NFKC').replace(/\s/g,'');
+    let m;
+    if((m=norm.match(/^(?:確認)?(?:預計)?時程[/、及與](?:經費|預算)\((?:IF|若為|若是|如果是)(.+)\)$/i))){
+      add('時程與經費','確認預計完成時間','若為'+m[1]+'，確認可用經費');continue;
+    }
+    if((m=norm.match(/^(?:確認)?(交付物|交付項目|驗收項目|準備資料|應備文件|測試項目)(?:\((.+)\)|:(.+))$/))){
+      const parts=(m[2]||m[3]).split(/[?、,]+/).filter(Boolean);
+      if(parts.length){add(m[1],...parts.map(x=>/^交付/.test(m[1])?'確認是否需交付'+x:x));continue}
+    }
+    if((m=norm.match(/^(工程師|客戶|主管|廠商)(?:的)?感受[+、和與]行為(?:\((.*)\))?$/))){
+      let who=m[1];add(who+'的角度','了解'+who+'的感受','釐清'+who+'實際做了什麼');
+      if(m[2])add(who+'的角度',/^(?:合不合理|是否合理)$/.test(m[2])?'判斷'+who+'的行為是否合理':/^yes\/no$/i.test(m[2])?'哪些行為可以接受？哪些不行？':'確認'+m[2]);
+      continue;
+    }
+    if(/^主管的?想法[/、]可否解決\(是否(?:是|為)窗口\)$/.test(norm)){
+      add('與主管確認','了解主管的看法','確認主管能否協助解決','確認誰是對外窗口');continue
+    }
+    if(/^(?:https?:|.*\([^)]*\?|.*（[^）]*？)/i.test(s)){add('執行步驟',s);continue}
+    let heading='執行步驟';
+    const label=s.match(/^([^：:]{1,12})[：:]\s*(.+)$/);
+    if(label&&!/\d$/.test(label[1])){heading=label[1];s=label[2]}
+    const list=s.match(/^(確認|核對|準備|檢查|提供|整理|收集|通知|追蹤|寄送)([^()（）？?]+)$/);
+    if(list && /[、，]/.test(list[2])){
+      const parts=list[2].split(/[、，]/).map(x=>x.trim()).filter(Boolean);
+      if(parts.length>1&&parts.every(x=>x.length<=15&&!/如果|若|除非|以及|否則|但是|之後|再|不得|不要/.test(x))){
+        add(heading,...parts.map(x=>/^(確認|核對|準備|檢查|提供|整理|收集|通知|追蹤|寄送)/.test(x)?x:list[1]+x));continue
+      }
+    }
+    const split=s.split(/[、/＋+]/).map(x=>x.trim().replace(/[？?]$/,''));
+    const chunks=split.length>1&&split.every(x=>glossary.some(([r])=>r.test(x)))?split:s.match(/[^？?]+[？?]?/g)||[s];
+    for(let chunk of chunks){
+      const part=chunk.trim().replace(/[？?]$/,'').trim();
+      if(!part)continue;
+      const rule=glossary.find(([r])=>r.test(part));
+      if(rule&&(!/外借$/.test(part)||/機台/.test(s))){
+        add(heading==='執行步驟'?rule[1]:heading,rule[2]);continue
+      }
+      if(/[？?]$/.test(chunk)&&/^[\p{Script=Han}]{1,10}$/u.test(part)&&!/(如何|怎|何|哪|為什麼|誰|嗎|能否|可否|是否|幾|多少|有沒有)/.test(part))add(heading,'確認'+part);
+      else add(heading,chunk.trim())
+    }
+  }
+  return groups;
+}
+const planText=groups=>groups.map(g=>'【'+g.title+'】\n'+g.items.map(x=>'□ '+x).join('\n')).join('\n\n');
+const ticks=new Map();
+function showPlan(parent,groups,id){
+  const preview=id===undefined,checks=[],bar=element('div','planBar'),count=element('span');
+  const key=JSON.stringify([id,groups]),done=ticks.get(key)||new Set();
+  function refresh(){
+    count.textContent=preview?'整理預覽 · '+checks.length+' 項':'本次核對 '+done.size+' / '+checks.length;
+  }
+  bar.append(count);
+  if(!preview){
+    const reset=action('重新核對',()=>{done.clear();checks.forEach(c=>c.checked=false);refresh()},'edit');
+    bar.append(element('small','','重整頁面後清空勾選'),reset);
+  }
+  parent.append(bar);
+  groups.forEach((g,i)=>{
+    const block=element('div','planBlock');
+    block.append(element('strong','',String(i+1).padStart(2,'0')+'　'+g.title));
+    for(const item of g.items){
+      const row=element(preview?'div':'label','planItem'),n=checks.length;
+      const box=element(preview?'span':'input','',preview?'□':'');
+      if(!preview){
+        box.type='checkbox';box.checked=done.has(n);
+        box.onchange=()=>{if(box.checked)done.add(n);else done.delete(n);ticks.set(key,done);refresh()};
+      }
+      checks.push(box);row.append(box,element('span','',item));block.append(row)
+    }
+    parent.append(block)
+  });
+  refresh();
+}
+function previewPlan(){
+  const p=$('planPreview'),content=$('noteContent').value.trim();
+  const groups=content?sopPlan({kind:$('noteKind').value,title:$('noteTitle').value.trim()||content.split('\n')[0],content}):[];
+  p.replaceChildren();p.hidden=!groups.length;
+  if(groups.length)showPlan(p,groups);
+}
+
 function renderBook(focusId){
   const query=$('search').value.normalize('NFKC').trim().toLowerCase();
-  const matches=state.sops.filter(note=>[note.title,noteBody(note),note.source].join('\n').normalize('NFKC').toLowerCase().includes(query));
+  const matches=state.sops.filter(note=>[note.title,noteBody(note),note.source,planText(sopPlan(note))].join('\n').normalize('NFKC').toLowerCase().includes(query));
   const filters=$('categories');filters.replaceChildren();
   for(const [key,label] of Object.entries({all:'全部',...kinds})){
     const btn=action(label,()=>{category=key;renderBook();$('categories').querySelector('[aria-pressed=true]').focus();},'category');
@@ -394,35 +538,40 @@ function noteRow(note){
   const lines=noteLines(note);
   const edit=action('編輯',()=>openNote(note),'edit');
   edit.setAttribute('aria-label','編輯筆記 '+note.title);
-  const hasOriginal=note.content===undefined && note.steps?.length && note.source && !note.source.includes(note.steps.join('\n'));
+  const groups=sopPlan(note);
+  const hasOriginal=groups.length>0;
   if(!lines.some(line=>line.trim())&&!hasOriginal){
     const row=element('div','note-line');row.append(element('span','',note.title),edit);wrap.append(row);return wrap;
   }
   const panel=element('details'), summary=element('summary','',note.title);panel.open=openNotes.has(note.id);
   panel.ontoggle=()=>{if(!panel.isConnected)return;if(panel.open)openNotes.add(note.id);else openNotes.delete(note.id);};
   const body=element('div','note-body');
-  if(ownKind(note)==='sop'){
-    const ol=element('ol','steps');
-    for(const line of lines.filter(line=>line.trim()))ol.append(element('li','preserve',line.replace(/^\s*(?:[0-9０-９]+[.．、)）]\s*|[-•]\s+)/u,'')));
-    body.append(ol);
+  if(groups.length){
+    showPlan(body,groups,note.id);
+    const raw=element('p','preserve',note.source||noteBody(note));raw.hidden=true;
+    const toggle=action('看原文',()=>{
+      raw.hidden=!raw.hidden;toggle.textContent=raw.hidden?'看原文':'回到清單';
+      for(const el of body.querySelectorAll('.planBar,.planBlock'))el.hidden=!raw.hidden;
+    },'edit');
+    body.append(raw,toggle);
   }else body.append(element('p','preserve',lines.join('\n')));
-  if(hasOriginal){const source=element('details','source');source.append(element('summary','','查看當時的原文'),element('p','preserve',note.source));body.append(source);}
   const tools=element('div','note-tools');tools.append(edit);body.append(tools);panel.append(summary,body);wrap.append(panel);return wrap;
 }
 function openNote(note=null){
   noteEdit=note?.id||null;noteAuto=!note && category==='all';
   $('noteHeading').textContent=note?'編輯筆記':'新增筆記';
-  $('noteTitle').value=note?.title||'';$('noteContent').value=note?noteBody(note):'';
+  $('noteTitle').value=note?.title||'';$('noteContent').value=note?(ownKind(note)==='sop'&&note.content===undefined&&note.source?note.source:noteBody(note)):'';
   $('noteKind').value=note?ownKind(note):(category==='all'?'note':category);
   $('noteError').hidden=true;$('noteContent').removeAttribute('aria-invalid');
-  $('noteDialog').showModal();$('noteContent').focus();
+  previewPlan();$('noteDialog').showModal();$('noteContent').focus();
 }
 function updateSuggestedKind(){
   $('noteError').hidden=true;$('noteContent').removeAttribute('aria-invalid');
   if(noteAuto)$('noteKind').value=suggestKind([$('noteTitle').value.trim(),$('noteContent').value.trim()].filter(Boolean).join('\n'));
+  previewPlan();
 }
 $('noteKind').replaceChildren(...Object.entries(kinds).map(([key,label])=>new Option(label,key)));
-$('noteKind').onchange=()=>{noteAuto=false;};
+$('noteKind').onchange=()=>{noteAuto=false;previewPlan();};
 $('noteTitle').oninput=updateSuggestedKind;$('noteContent').oninput=updateSuggestedKind;
 $('search').oninput=()=>renderBook();$('addNote').onclick=()=>openNote();
 $('closeNote').onclick=$('cancelNote').onclick=()=>$('noteDialog').close();
@@ -612,7 +761,7 @@ function openJournalAt(item){
   const card=document.getElementById('entry-'+item.id);
   if(card){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'center'});}
 }
-function reviewDetails(item,hits,live=false){
+function reviewDetails(item,hits){
   const list=element('div','check-list');
   for(const hit of hits){
     const {rule}=hit,box=element('div','check-block'),header=element('div','check-heading');
@@ -631,15 +780,17 @@ function reviewDetails(item,hits,live=false){
     if(!hit.evidence&&!prior.recent&&!note&&!prior.action)more.hidden=true;
     box.append(more);list.append(box);
   }
-  if(!hits.length && live)list.append(element('p','small','這段經過目前沒有符合的核對項目，仍可儲存日誌。'));
   return list;
 }
 function previewChecks(){
-  const body=$('experience').value.trim();$('draftChecks').hidden=!body;
-  $('draftChecks').replaceChildren();if(!body)return;
-  const item={id:editor,day,body};
-  $('draftChecks').append(element('h4','','自動核對'),reviewDetails(item,checkJournal(item,reviewIndex.rules),true));
+  const item={id:editor,day,body:$('experience').value.trim()};
+  const hits=item.body?checkJournal(item,reviewIndex.rules):[];
+  $('checkFold').hidden=!hits.length;
+  $('checkTitle').textContent='自動核對 · '+hits.length+' 項';
+  $('draftChecks').replaceChildren();
+  if(hits.length&&$('checkFold').open)$('draftChecks').append(reviewDetails(item,hits));
 }
+$('checkFold').ontoggle=previewChecks;
 function causeStats(events,period){
   const groups=new Map();
   let total=0,tagged=0;
@@ -758,7 +909,7 @@ const angleQuestions={
   '事後的發現':'回頭看，哪個細節讓我有了不同的想法？',
   '還在想的事':'這件事裡，有什麼是我到現在還想弄清楚的？'
 };
-let day=dateKey(new Date()),month=dateAt(day),editor=null,angle='';
+let day=dateKey(new Date()),month=dateAt(day),editor=null;
 const entryDrafts=new Map(),dayEditors=new Map();
 const moods=[
   {icon:'😄',label:'開心'}, {icon:'😌',label:'平靜'}, {icon:'😰',label:'緊張'},
@@ -1025,20 +1176,39 @@ $('causeInput').onkeydown=e=>{
 function editorKey(id){return id==='new'?'new:'+day:'edit:'+id;}
 function rememberEditor(){
   if(!editor)return;
-  entryDrafts.set(editorKey(editor),{body:$('experience').value,thought:$('thought').value,nextStep:$('nextStep').value,sopId:$('relatedNote').value,angle,causes:[...pickedCauses],causeOpen:!$('causeForm').hidden,causeText:$('causeInput').value,extra:$('optionalFields').open});
+  entryDrafts.set(editorKey(editor),{body:$('experience').value,...readAnswers(false),legacyVisible:!$('answer3').parentElement.hidden,nextStep:$('nextStep').value,sopId:$('relatedNote').value,causes:[...pickedCauses],causeOpen:!$('causeForm').hidden,causeText:$('causeInput').value,extra:$('optionalFields').open});
 }
 function chooseDay(key){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||Number.isNaN(dateAt(key).getTime()))return;
   rememberEditor();dayEditors.set(day,editor);day=key;month=dateAt(day);editor=null;
   showDay();
 }
-function renderAngles(){
-  const list=$('prompts');list.replaceChildren();
-  for(const label of Object.keys(angleQuestions)){
-    const btn=action(label,()=>{angle=angle===label?'':label;renderAngles();$('thought').focus();},'prompt');
-    btn.setAttribute('aria-pressed',String(angle===label));list.append(btn);
-  }
-  $('promptQuestion').textContent=angleQuestions[angle]||'';$('promptQuestion').hidden=!angleQuestions[angle];
+const questions=Object.keys(angleQuestions);
+const answerLabels=[...questions,'我的想法'];
+function answersOf(item){
+  if(Array.isArray(item.answers))return answerLabels.map((_,i)=>item.answers[i]||'');
+  const which=questions.indexOf(item.angle);
+  return answerLabels.map((_,i)=>i===(which<0?3:which)?item.thought||'':'');
+}
+function answerPairs(item){
+  return answersOf(item).map((text,i)=>[answerLabels[i],text]).filter(([,text])=>text.trim());
+}
+function readAnswers(trim=true){
+  const answers=answerLabels.map((_,i)=>$('answer'+i).value).map(s=>trim?s.trim():s);
+  const pairs=answerPairs({answers});
+  const thought=pairs.length===1?pairs[0][1]:pairs.map(([k,v])=>k+'｜'+v).join('\n');
+  return {answers,thought,angle:pairs.length===1&&pairs[0][0]!==answerLabels[3]?pairs[0][0]:''};
+}
+function renderAnswers(draft){
+  const container=$('reflections');container.replaceChildren();
+  answersOf(draft).forEach((text,i)=>{
+    const label=element('label','reflection-line'),title=element('span','',answerLabels[i]);
+    const area=element('textarea');area.id='answer'+i;area.rows=1;area.value=text;
+    area.placeholder=angleQuestions[answerLabels[i]]||'補充自己的想法';
+    area.setAttribute('aria-label',answerLabels[i]);label.htmlFor=area.id;
+    label.append(title,area);container.append(label);
+    label.hidden=i===3&&!text&&!draft.legacyVisible;
+  });
 }
 function fillRelatedNotes(selected){
   $('relatedNote').replaceChildren(new Option('選一則筆記（選填）',''),...state.sops.map(note=>new Option(note.title,note.id)));
@@ -1050,12 +1220,12 @@ function showEditor(id,focus=false){
   if(!id)return;
   const item=state.events.find(item=>item.id===id),draft=entryDrafts.get(editorKey(id))||item||{};
   $('formHeading').textContent=id==='new'?'寫一則日誌':'編輯這則日誌';
-  $('experience').value=draft.body??draft.raw??'';$('thought').value=draft.thought||'';
-  $('nextStep').value=draft.nextStep||'';angle=draft.angle||'';renderAngles();loadCauses(draft);
+  $('experience').value=draft.body??draft.raw??'';renderAnswers(draft);$('checkFold').open=false;
+  $('nextStep').value=draft.nextStep||'';loadCauses(draft);
   fillRelatedNotes(draft.sopId);$('optionalFields').open=draft.extra??Boolean(draft.nextStep||draft.sopId);
   $('journalError').hidden=true;$('experience').removeAttribute('aria-invalid');
   previewChecks();
-  if(focus){$('composer').scrollIntoView({block:'nearest'});$(focus==='thought'?'thought':'experience').focus({preventScroll:true});}
+  if(focus){$('composer').scrollIntoView({block:'nearest'});$('experience').focus({preventScroll:true});}
 }
 // The stored log and review history are newest first, including older backups.
 function entriesForDay(data,key){
@@ -1086,11 +1256,10 @@ function entryCard(item){
   const card=element('article','panel card entry');card.id='entry-'+item.id;
   if(!item.journalVersion && item.title && item.title!==item.body)card.append(element('h3','entry-title',item.title));
   card.append(element('div','context-label','發生的事'),journalContext(item.body||item.raw||''));
-  const thinking=element('div','think');
-  thinking.append(element('div','thought-label',item.angle?'我的想法 · '+item.angle:'我的想法'));
-  if(item.thought)thinking.append(element('p','thought',item.thought));
-  else thinking.append(action('補上這件事帶給我的想法',()=>showEditor(item.id,'thought'),'ghost'));
-  card.append(thinking);
+  for(const [label,text] of answerPairs(item)){
+    const line=element('div','reflection-line');
+    line.append(element('span','',label),element('p','preserve',text));card.append(line);
+  }
   const causes=causesOf(item);
   if(causes.length){
     const tags=element('div','cause-tags');tags.append(element('div','context-label','原因分析'));
@@ -1098,24 +1267,50 @@ function entryCard(item){
     card.append(tags);
   }
   const hits=reviewIndex.byId.get(item.id)||[];
-  if(hits.length)card.append(reviewDetails(item,hits));
+  if(hits.length){
+    const fold=element('details','source');fold.append(element('summary','','自動核對 · '+hits.length+' 項'),reviewDetails(item,hits));card.append(fold);
+  }
   if(item.nextStep){const next=element('div','next');next.append(element('div','context-label','下次想試的做法'),element('p','preserve',item.nextStep));card.append(next);}
   if(item.gap){const gap=element('div','next');gap.append(element('div','context-label','當時記下的改進處'),element('p','preserve',item.gap));card.append(gap);}
   if(item.raw && item.raw!==item.body){const d=element('details','source');d.append(element('summary','','查看當時輸入的原文'),element('p','preserve',item.raw));card.append(d);}
   const foot=element('div','footer'),note=state.sops.find(s=>s.id===item.sopId);
   if(note)foot.append(action('相關筆記 · '+note.title,()=>goToNote(note.id),'ghost'));
+  foot.append(action('刪除',()=>askDelete(item),'ghost delete-entry'));
   foot.append(action('編輯日誌',()=>showEditor(item.id,true),'outline'));card.append(foot);return card;
 }
+let pendingDelete=null;
+function askDelete(item){
+  pendingDelete=item;
+  const text=Array.from(item.body||item.raw||item.title||'');
+  $('deleteText').textContent=item.day+'\n'+text.slice(0,90).join('')+(text.length>90?'…':'');
+  $('deleteDialog').showModal();
+}
+$('cancelDelete').onclick=()=>$('deleteDialog').close();
+$('confirmDelete').onclick=()=>{
+  const item=pendingDelete;if(!item)return;
+  pendingDelete=null;$('deleteDialog').close();
+  let deleted=false;
+  change(data=>{
+    const pos=data.events.findIndex(e=>e.id===item.id);
+    if(pos<0||!sameRecord(data.events[pos],item))return;
+    data.events.splice(pos,1);deleted=true;
+  });
+  if(deleted){
+    entryDrafts.delete(editorKey(item.id));
+    if(editor===item.id){editor=null;dayEditors.set(day,null);}
+  }
+  showDay();status(deleted?'已刪除這則大事記':'紀錄已變動，請確認最新內容。');
+};
 $('addEntry').onclick=()=>showEditor('new',true);$('cancelEntry').onclick=()=>showEditor(null);
 $('experience').oninput=()=>{previewChecks();$('journalError').hidden=true;$('experience').removeAttribute('aria-invalid');};
 $('saveEntry').onclick=()=>{
   if(!editor)return;
   const body=$('experience').value.trim();
   if(!body){$('journalError').textContent='先寫一句發生的事，或貼上工作對話。';$('journalError').hidden=false;$('experience').setAttribute('aria-invalid','true');$('experience').focus();return;}
-  const fresh=editor==='new',id=fresh?uid():editor,thought=$('thought').value.trim();
+  const fresh=editor==='new',id=fresh?uid():editor,reflection=readAnswers();
   change(data=>{
     const index=data.events.findIndex(item=>item.id===id),old=data.events[index]||{};
-    const item={...old,id,day,body,raw:old.raw??body,title:old.title||Array.from(body.split(/\r?\n/)[0]).slice(0,50).join(''),thought,angle:thought?angle:'',nextStep:$('nextStep').value.trim(),sopId:$('relatedNote').value||''};
+    const item={...old,id,day,body,raw:old.raw??body,title:old.title||Array.from(body.split(/\r?\n/)[0]).slice(0,50).join(''),...reflection,nextStep:$('nextStep').value.trim(),sopId:$('relatedNote').value||''};
     const causes=currentCauses();
     if(causes.length)item.causes=causes;else delete item.causes;
     if(fresh)item.journalVersion=1;
@@ -1154,7 +1349,7 @@ function collectDaySummary(data,key,draft){
     const title=!item.journalVersion && item.title && item.title!==item.body?item.title:'';
     const heading=entries.length>1?'大事記 '+(i+1):'大事記';
     add(title?heading+' · '+title:heading,[
-      field('發生的事',item.body??item.raw),field(item.angle?'我的想法 · '+item.angle:'我的想法',item.thought),
+      field('發生的事',item.body??item.raw),...answerPairs(item).map(([label,text])=>field(label,text)),
       field('原因分析',causesOf(item).join('、')),field('當時記下的改進處',item.gap),field('下次想試的做法',item.nextStep)
     ],'entry');
   }
@@ -1263,7 +1458,7 @@ preview.addEventListener('close',()=>{
   summaryUrl='';
 });
 exportButton.onclick=async()=>{
-  const key=day,draft=editor?{id:editor,body:$('experience').value.trim(),thought:$('thought').value.trim(),angle,causes:currentCauses(),nextStep:$('nextStep').value.trim()}:null;
+  const key=day,draft=editor?{id:editor,body:$('experience').value.trim(),...readAnswers(),causes:currentCauses(),nextStep:$('nextStep').value.trim()}:null;
   const summary=collectDaySummary(state,key,draft);
   if(!summary.cards.length&&!summary.mood){notify('這一天還沒有內容，先選心情或寫下紀錄再匯出。');return;}
   exportButton.disabled=true;
@@ -1316,7 +1511,7 @@ function validateIncoming(key,v){
   const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
   let valid=v&&typeof v==='object'&&!Array.isArray(v)&&id&&id!=='undefined';
   if(valid)switch(type){
-    case 'event':valid=v.id===id&&date(v.day)&&['body','raw','thought','title','nextStep','angle'].every(txt)&&lines('causes');break;
+    case 'event':valid=v.id===id&&date(v.day)&&['body','raw','thought','title','nextStep','angle'].every(txt)&&lines('causes')&&lines('answers');break;
     case 'note':valid=v.id===id&&typeof v.title==='string'&&['content','source'].every(txt)&&lines('steps');break;
     case 'day':valid=date(id)&&txt('mood')&&txt('moodLabel')&&txt('feedback')&&Array.isArray(v.highlights)&&v.highlights.every(p=>p&&typeof p.id==='string'&&typeof p.label==='string'&&typeof p.text==='string');break;
     case 'reflection':valid=date(id)&&txt('text')&&txt('prompt');break;
@@ -1476,7 +1671,7 @@ function updateCloudPanel(){
   for(const key of info.conflicts){
     const here=local.get(key),there=base.get(key);
     const row=element('section','cloud-conflict');
-    const describe=v=>v?Object.entries(v).filter(([field])=>!['id','key','sopId','journalVersion','raw','source'].includes(field))
+    const describe=v=>v?Object.entries(v).filter(([field])=>!['id','key','sopId','journalVersion','raw','source','answers'].includes(field))
       .map(([,value])=>Array.isArray(value)?value.map(x=>typeof x==='object'?[x.label,x.text].filter(Boolean).join('：'):x).join('\n'):value).filter(Boolean).join('\n')||v.source||v.raw||v.title:'（已刪除）';
     row.append(element('strong','','同一筆紀錄有兩個版本'),element('p','small','本機'),element('pre','',describe(here)),element('p','small','雲端'),element('pre','',describe(there)));
     for(const [label,useLocal] of [['採用本機版本',true],['採用雲端版本',false]]){
@@ -1576,7 +1771,7 @@ function journalSheets(data){
     const rows=[];sheets.push({name,headers,widths,rows});return rows;
   }
   const days=sheet('每日總覽',['日期','星期','心情','學長反饋','大事記件數','本日最…','反思題目','當日反思'],[16,10,26,54,15,46,30,50]);
-  const log=sheet('大事記',['日期','當日順序','發生的事','思考角度','我的想法','原因分析','下次想試的做法','相關筆記','改進處','原標題','原始紀錄'],[16,12,52,20,52,36,42,30,36,32,50]);
+  const log=sheet('大事記',['日期','當日順序','發生的事',...answerLabels,'原因分析','下次想試的做法','相關筆記','改進處','原標題','原始紀錄'],[16,12,52,42,42,42,42,36,42,30,36,32,50]);
   const causes=sheet('原因統計',['原因','事件件數','最近一次'],[46,16,18]);
   const reviews=sheet('問題回顧',['日期','當日順序','回顧項目','核對結果','判斷說明','原文依據','核對標準'],[16,12,26,16,44,44,44]);
   const notes=sheet('筆記與SOP',['分類','標題','內容','原始文字'],[18,40,74,52]);
@@ -1584,8 +1779,8 @@ function journalSheets(data){
   const titles=new Map(),custom=data.customReviewRules||[],rules=allReviewRules(custom);
   for(const n of data.sops){
     titles.set(n.id,n.title);
-    const content=noteBody(n);
-    notes.push([kinds[ownKind(n)],n.title,content,n.source!==content?n.source:'']);
+    const content=planText(sopPlan(n))||noteBody(n);
+    notes.push([kinds[ownKind(n)],n.title,content,(n.source||noteBody(n))!==content?(n.source||noteBody(n)):'']);
   }
   for(const rule of rules)standards.push([rule.name,rule.standard,custom.find(r=>r.key===rule.key)?.aliases?.join('、'),rule.custom?'自訂':'內建']);
   const grouped=new Map(),daily=data.dailyNotes||{},reflections=data.reflections||{};
@@ -1601,7 +1796,7 @@ function journalSheets(data){
     const date=new Date(key+'T00:00:00Z');
     days.push([date,'星期'+'日一二三四五六'[date.getUTCDay()],m?m.icon+' '+m.label:d.mood,d.feedback,items.length,points,r.prompt,r.text]);
     items.forEach((e,i)=>{
-      log.push([date,i+1,e.body||e.raw,e.angle,e.thought,causesOf(e).join('、'),e.nextStep,titles.get(e.sopId),e.gap,e.title,e.raw!==e.body?e.raw:'']);
+      log.push([date,i+1,e.body||e.raw,...answersOf(e),causesOf(e).join('、'),e.nextStep,titles.get(e.sopId),e.gap,e.title,e.raw!==e.body?e.raw:'']);
       for(const hit of checkJournal(e,rules))reviews.push([date,i+1,hit.rule.name,resultLabels[hit.status],hit.why,hit.evidence,hit.rule.standard]);
     });
   }
